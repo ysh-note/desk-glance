@@ -1,0 +1,6 @@
+[
+  { "key": "office", "slug": "electronics-peripherals-best-general", "text": "사무실에서 쓰기 좋은 무소음 키보드 추천해 줘", "short": "사무실 무소음" },
+  { "key": "starter", "slug": "electronics-peripherals-best-general-2", "text": "기계식 키보드 입문용 추천해 줘", "short": "기계식 입문" },
+  { "key": "value", "slug": "budget-keyboards-mice-offer-value-ko", "text": "가성비 좋은 키보드와 마우스는?", "short": "가성비" },
+  { "key": "best", "slug": "computer-keyboards-mice-ko", "text": "가장 좋은 키보드와 마우스는?", "short": "최고" }
+]

@@ -1,0 +1,87 @@
+name: weekly-refresh
+
+on:
+  schedule:
+    - cron: "0 0 * * 0" # 일요일 09:00 KST
+    - cron: "0 0 * * 1" # 월요일 재시도
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: weekly-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: GenRank 최신 10주 받기
+        run: npm run refresh
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+      - name: 병합된 자료와 달라졌는지 확인
+        id: week
+        run: |
+          week=$(node -p "JSON.parse(require('fs').readFileSync('data/status.json','utf8')).latestWeek")
+          echo "week=$week" >> "$GITHUB_OUTPUT"
+          if ! git diff --quiet HEAD -- data/evidence.json data/snapshot.json; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+      - name: 공유 이미지·빌드
+        if: steps.week.outputs.changed == 'true'
+        run: npm run og && npm run build
+      - name: 테스트하고 PR 본문 쓰기
+        id: test
+        if: steps.week.outputs.changed == 'true'
+        env:
+          WEEK: ${{ steps.week.outputs.week }}
+        run: |
+          log="$RUNNER_TEMP/test.log"
+          if npm test > "$log" 2>&1; then result="통과"; else result="실패"; fi
+          cat "$log"
+          echo "result=$result" >> "$GITHUB_OUTPUT"
+          summary="$RUNNER_TEMP/summary.txt"
+          grep -E '^(ℹ|#) (tests|pass|fail|skipped) |^ *(✖|not ok) ' "$log" > "$summary" || tail -n 20 "$log" > "$summary"
+          {
+            echo "GenRank $WEEK 주 정기 측정 결과로 data/와 공유 이미지를 다시 만들었습니다."
+            echo
+            echo "## npm test: $result"
+            echo
+            echo '```'
+            head -n 40 "$summary"
+            echo '```'
+            echo
+            echo "집계 구조와 화면 동작은 매주 검사합니다. README·제출 문구·시연 대본에 적힌 수치는 test/fixed.mjs의 고정 주에만 대조하고 다른 주에는 건너뜁니다."
+            echo "문서도 새 주로 옮기려면 수치를 고친 뒤 고정 주를 $WEEK 주로 바꾸세요."
+            echo
+            echo "실행 기록: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          } > "$RUNNER_TEMP/body.md"
+      - name: PR 만들기 또는 갱신
+        if: steps.week.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WEEK: ${{ steps.week.outputs.week }}
+        run: |
+          branch="data/$WEEK"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add data public/og
+          git commit -m "data: $WEEK 주 측정 반영"
+          # 일요일에 만든 브랜치나 PR이 남아 있어도 이번 결과로 덮어쓴다.
+          git push --force origin "$branch"
+          number=$(gh pr list --head "$branch" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/pulls/$number" -F body=@"$RUNNER_TEMP/body.md" --silent
+          else
+            gh pr create --head "$branch" --title "$WEEK 주 측정 반영" --body-file "$RUNNER_TEMP/body.md"
+          fi
+      - name: 테스트 실패 알리기
+        if: steps.test.outputs.result == '실패'
+        run: exit 1

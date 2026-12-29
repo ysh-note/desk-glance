@@ -1,0 +1,1882 @@
+{
+ "latestWeek": "2026-12-27",
+ "weeks": [
+  "2026-10-25",
+  "2026-11-01",
+  "2026-11-08",
+  "2026-11-15",
+  "2026-11-22",
+  "2026-11-29",
+  "2026-12-06",
+  "2026-12-13",
+  "2026-12-20",
+  "2026-12-27"
+ ],
+ "products": [
+  {
+   "id": "aula-f87-pro",
+   "genrankSlug": "aula-f87-pro-keyboard",
+   "answers": 71,
+   "counts": {
+    "office": 15,
+    "starter": 31,
+    "value": 19,
+    "best": 6
+   },
+   "weekly": [
+    12,
+    5,
+    6,
+    8,
+    10,
+    9,
+    7,
+    6,
+    1,
+    7
+   ],
+   "latest": [
+    {
+     "q": "office",
+     "model": "Gemini 3.5 Flash-Lite",
+     "rank": 2
+    },
+    {
+     "q": "office",
+     "model": "Google AI Overviews",
+     "rank": 5
+    },
+    {
+     "q": "starter",
+     "model": "Gemini 3.5 Flash-Lite",
+     "rank": 1
+    },
+    {
+     "q": "starter",
+     "model": "Naver AI Briefing",
+     "rank": 3
+    },
+    {
+     "q": "value",
+     "model": "Gemini 3.5 Flash-Lite",
+     "rank": 10
+    },
+    {
+     "q": "value",
+     "model": "Google AI Overviews",
+     "rank": 1
+    },
+    {
+     "q": "best",
+     "model": "Gemini 3.5 Flash-Lite",
+     "rank": 7
+    }
+   ],
+   "quotes": {
+    "hoemok": {
+     "week": "2026-11-15",
+     "model": "Gemini 3.5 Flash-Lite",
+     "q": "starter",
+     "slug": "electronics-peripherals-best-general-2",
+     "text": "요약하자면: 특별히 선호하는 브랜드가 없다면 대중적으로 검증된 AULA F87 Pro (텐키리스)나 F99 (숫자패드 포함) 모델로 적축/회목축 계열을 선택하시면 실패 확률이 가장 낮습니다!",
+     "exact": true
+    },
+    "peach": {
+     "week": "2026-12-27",
+     "model": "Gemini 3.5 Flash-Lite",
+     "q": "office",
+     "slug": "electronics-peripherals-best-general",
+     "text": "AULA 독거미 F108 Pro / F87 Pro (저소음 솜사탕축 또는 피치축)",
+     "exact": true
+    },
+    "bada": {
+     "week": "2026-12-27",
+     "model": "Google AI Overviews",
+     "q": "office",
+     "slug": "electronics-peripherals-best-general",
+     "text": "AULA F87 Pro: 텐키리스(87키) 기반에 저소음 스위치 옵션(저소음 바다·피치축 등)을 조합해 가성비로 자주 거론됩니다. (단점: 숫자패드가 없어 회계·입력 위주엔 불편합니다.)",
+     "exact": true
+    }
+   }
+  },
+  {
+   "id": "logitech-mk295",
+   "genrankSlug": "mk295",
+   "answers": 64,
+   "counts": {
+    "office": 20,
+    "starter": 0,
+    "value": 30,
+    "best": 14
+   },
+   "weekly": [
+    6,
+    6,
+    5,
+    4,
+    4,
+    6,
+    11,
+    7,
+    7,
+    8
+   ],
+   "latest": [
+    {
+     "q": "office",
+     "model": "GPT-6 Luna",
+     "rank": 1
+    },
+    {
+     "q": "office",
+     "model": "Naver AI Tab",
+     "rank": 1
+    },
+    {
+     "q": "value",
+     "model": "Claude Haiku 5.5",
+     "rank": 4
+    },
+    {
+     "q": "value",
+     "model": "Gemini 3.5 Flash-Lite",
+     "rank": 1
+    },
+    {
+     "q": "value",
+     "model": "GPT-6 Luna",
+     "rank": 1
+    },
+    {
+     "q": "value",
+     "model": "Naver AI Tab",
+     "rank": 4
+    },
+    {
+     "q": "best",
+     "model": "Claude Haiku 5.5",
+     "rank": 9
+    },
+    {
+     "q": "best",
+     "model": "Naver AI Tab",
+     "rank": 3
+    }
+   ],
+   "quotes": {
+    "silent": {
+     "week": "2026-12-27",
+     "model": "Naver AI Tab",
+     "q": "office",
+     "slug": "electronics-peripherals-best-general",
+     "text": "사무실용으로는 로지텍 MK295 콤보를 추천해요. 키보드와 마우스가 모두 무선이고, 키보드는 멤브레인 방식이라 조용한 편입니다. 더 얇은 키보드를 원한다면 로지텍 MK470 슬림 콤보, 여러 기기에 연결하려면 삼성 SP-M1800QG 세트도 살펴볼 만해요.",
+     "exact": true
+    }
+   }
+  },
+  {
+   "id": "logitech-mx-keys-s",
+   "genrankSlug": "logitech-mx-keys-s-2",
+   "answers": 78,
+   "counts": {
+    "office": 41,
+    "starter": 1,
+    "value": 0,
+    "best": 36
+   },
+   "weekly": [
+    7,
+    9,
+    6,
+    8,
+    9,
+    10,
+    9,
+    6,
+    5,
+    9
+   ],
+   "latest": [
+    {
+     "q": "office",
+     "model": "Claude Haiku 5.5",
+     "rank": 4
+    },
+    {
+     "q": "office",
+     "model": "Gemini 3.5 Flash-Lite",
+     "rank": 6
+    },
+    {
+     "q": "office",
+     "model": "GPT-6 Luna",
+     "rank": 3
+    },
+    {
+     "q": "office",
+     "model": "Google AI Overviews",
+     "rank": 2
+    },
+    {
+     "q": "best",
+     "model": "Claude Haiku 5.5",
+     "rank": 2
+    },
+    {
+     "q": "best",
+     "model": "Gemini 3.5 Flash-Lite",
+     "rank": 1
+    },
+    {
+     "q": "best",
+     "model": "GPT-6 Luna",
+     "rank": 1
+    },
+    {
+     "q": "best",
+     "model": "Google AI Overviews",
+     "rank": 4
+    },
+    {
+     "q": "best",
+     "model": "Naver AI Tab",
+     "rank": 1
+    }
+   ],
+   "quotes": {
+    "scissor": {
+     "week": "2026-12-27",
+     "model": "Google AI Overviews",
+     "q": "office",
+     "slug": "electronics-peripherals-best-general",
+     "text": "로지텍 MX KEYS S: 무선 펜타그래프 계열에서 멀티디바이스 작업·타이핑 완성도가 높다는 평이 많으며, 숫자패드 없는 로우프로파일 계열을 찾는다면 비교 대상이 됩니다. (단점: 가격대가 높습니다.)",
+     "exact": true
+    }
+   }
+  },
+  {
+   "id": "aula-f108",
+   "genrankSlug": "aula-f108",
+   "answers": 22,
+   "counts": {
+    "office": 13,
+    "starter": 7,
+    "value": 2,
+    "best": 0
+   },
+   "weekly": [
+    1,
+    1,
+    3,
+    2,
+    2,
+    1,
+    5,
+    2,
+    2,
+    3
+   ],
+   "latest": [
+    {
+     "q": "office",
+     "model": "Claude Haiku 5.5",
+     "rank": 6
+    },
+    {
+     "q": "starter",
+     "model": "Claude Haiku 5.5",
+     "rank": 6
+    },
+    {
+     "q": "starter",
+     "model": "Gemini 3.5 Flash-Lite",
+     "rank": 3
+    }
+   ],
+   "quotes": {
+    "linear": {
+     "week": "2026-12-27",
+     "model": "Claude Haiku 5.5",
+     "q": "office",
+     "slug": "electronics-peripherals-best-general",
+     "text": "독거미 F108 저소음 바다축: 딸깍 대신 보글보글한 소리가 나고, 숫자패드가 있는 3모드 무선 제품입니다.",
+     "exact": false
+    },
+    "bada": {
+     "week": "2026-12-27",
+     "model": "Claude Haiku 5.5",
+     "q": "office",
+     "slug": "electronics-peripherals-best-general",
+     "text": "독거미 F108 저소음 바다축: 딸깍 대신 보글보글한 소리가 나고, 숫자패드가 있는 3모드 무선 제품입니다.",
+     "exact": true
+    },
+    "cotton": {
+     "week": "2026-12-13",
+     "model": "Gemini 3.5 Flash-Lite",
+     "q": "office",
+     "slug": "electronics-peripherals-best-general",
+     "text": "AULA 독거미 F108 / F99 (저소음 바다축 또는 솜사탕축 옵션)",
+     "exact": true
+    }
+   }
+  },
+  {
+   "id": "logitech-k380s",
+   "genrankSlug": "로지텍-k380-k380s",
+   "answers": 32,
+   "counts": {
+    "office": 9,
+    "starter": 0,
+    "value": 21,
+    "best": 2
+   },
+   "weekly": [
+    4,
+    3,
+    4,
+    5,
+    4,
+    5,
+    2,
+    0,
+    2,
+    3
+   ],
+   "latest": [
+    {
+     "q": "office",
+     "model": "Google AI Overviews",
+     "rank": 3
+    },
+    {
+     "q": "value",
+     "model": "Gemini 3.5 Flash-Lite",
+     "rank": 2
+    },
+    {
+     "q": "value",
+     "model": "Google AI Overviews",
+     "rank": 3
+    }
+   ],
+   "quotes": {
+    "scissor": {
+     "week": "2026-12-27",
+     "model": "Google AI Overviews",
+     "q": "office",
+     "slug": "electronics-peripherals-best-general",
+     "text": "노트북 키감·무선 깔끔함: 펜타그래프(로지텍 MK470 Slim / 로지텍 K380S)",
+     "exact": true
+    }
+   }
+  },
+  {
+   "id": "wooting-80he",
+   "genrankSlug": "wooting-80he-2",
+   "answers": 25,
+   "counts": {
+    "office": 0,
+    "starter": 0,
+    "value": 0,
+    "best": 25
+   },
+   "weekly": [
+    1,
+    4,
+    5,
+    4,
+    3,
+    1,
+    3,
+    0,
+    1,
+    3
+   ],
+   "latest": [
+    {
+     "q": "best",
+     "model": "Gemini 3.5 Flash-Lite",
+     "rank": 4
+    },
+    {
+     "q": "best",
+     "model": "GPT-6 Luna",
+     "rank": 4
+    },
+    {
+     "q": "best",
+     "model": "Naver AI Briefing",
+     "rank": 1
+    }
+   ],
+   "quotes": {
+    "magnet": {
+     "week": "2026-12-06",
+     "model": "Naver AI Briefing",
+     "q": "best",
+     "slug": "computer-keyboards-mice-ko",
+     "text": "게이밍/고성능 · 반응 속도(폴링레이트), 스위치 종류(리니어/자석축), 경량화 · 우팅 80HE, 레이저 Viper V3 Pro, 로지텍 G Pro X Superlight 2 등",
+     "exact": true
+    }
+   }
+  },
+  {
+   "id": "hansung-gk898b-pro",
+   "genrankSlug": "한성컴퓨터-gk898b-pro",
+   "answers": 14,
+   "counts": {
+    "office": 13,
+    "starter": 1,
+    "value": 0,
+    "best": 0
+   },
+   "weekly": [
+    5,
+    0,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    0,
+    1
+   ],
+   "latest": [
+    {
+     "q": "office",
+     "model": "Gemini 3.5 Flash-Lite",
+     "rank": 4
+    }
+   ],
+   "quotes": {
+    "ec35": {
+     "week": "2026-12-13",
+     "model": "Gemini 3.5 Flash-Lite",
+     "q": "office",
+     "slug": "electronics-peripherals-best-general",
+     "text": "한성컴퓨터 GK898B PRO (35g) 또는 레오폴드·리얼포스 저소음 모델",
+     "exact": true
+    }
+   }
+  },
+  {
+   "id": "aula-f99",
+   "genrankSlug": "aula-f99-2",
+   "answers": 23,
+   "counts": {
+    "office": 2,
+    "starter": 16,
+    "value": 5,
+    "best": 0
+   },
+   "weekly": [
+    4,
+    1,
+    5,
+    2,
+    3,
+    1,
+    2,
+    2,
+    1,
+    2
+   ],
+   "latest": [
+    {
+     "q": "starter",
+     "model": "Gemini 3.5 Flash-Lite",
+     "rank": 2
+    },
+    {
+     "q": "value",
+     "model": "Gemini 3.5 Flash-Lite",
+     "rank": 9
+    }
+   ],
+   "quotes": {
+    "hoemok": {
+     "week": "2026-11-15",
+     "model": "Gemini 3.5 Flash-Lite",
+     "q": "starter",
+     "slug": "electronics-peripherals-best-general-2",
+     "text": "요약하자면: 특별히 선호하는 브랜드가 없다면 대중적으로 검증된 AULA F87 Pro (텐키리스)나 F99 (숫자패드 포함) 모델로 적축/회목축 계열을 선택하시면 실패 확률이 가장 낮습니다!",
+     "exact": true
+    },
+    "bada": {
+     "week": "2026-12-13",
+     "model": "Gemini 3.5 Flash-Lite",
+     "q": "office",
+     "slug": "electronics-peripherals-best-general",
+     "text": "AULA 독거미 F108 / F99 (저소음 바다축 또는 솜사탕축 옵션)",
+     "exact": true
+    },
+    "peach": {
+     "week": "2026-11-22",
+     "model": "Naver AI Briefing",
+     "q": "starter",
+     "slug": "electronics-peripherals-best-general-2",
+     "text": "사무실/저소음 · AULA 독거미 F99/F108 · 저소음 피치/바다소금축, 뛰어난 타건감과 정숙성 · 4만 ~ 6만 원대",
+     "exact": true
+    }
+   }
+  },
+  {
+   "id": "spm-pl87w",
+   "genrankSlug": "spm-pl87w-몽돌",
+   "answers": 23,
+   "counts": {
+    "office": 0,
+    "starter": 11,
+    "value": 12,
+    "best": 0
+   },
+   "weekly": [
+    3,
+    2,
+    1,
+    4,
+    3,
+    3,
+    2,
+    1,
+    1,
+    3
+   ],
+   "latest": [
+    {
+     "q": "starter",
+     "model": "GPT-6 Luna",
+     "rank": 1
+    },
+    {
+     "q": "value",
+     "model": "GPT-6 Luna",
+     "rank": 3
+    },
+    {
+     "q": "value",
+     "model": "Google AI Overviews",
+     "rank": 2
+    }
+   ],
+   "quotes": {
+    "mongdol": {
+     "week": "2026-12-27",
+     "model": "Google AI Overviews",
+     "q": "value",
+     "slug": "budget-keyboards-mice-offer-value-ko",
+     "text": "SPM PL87W: 텐키리스 구성에 부드럽고 조용한 타건감(몽돌 계열)을 찾는 쪽에서 자주 언급되는 모델입니다.",
+     "exact": true
+    }
+   }
+  },
+  {
+   "id": "logitech-mk235",
+   "genrankSlug": "로지텍-mk235",
+   "answers": 19,
+   "counts": {
+    "office": 1,
+    "starter": 0,
+    "value": 13,
+    "best": 5
+   },
+   "weekly": [
+    2,
+    2,
+    3,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    3
+   ],
+   "latest": [
+    {
+     "q": "value",
+     "model": "Claude Haiku 5.5",
+     "rank": 2
+    },
+    {
+     "q": "value",
+     "model": "Naver AI Briefing",
+     "rank": 2
+    },
+    {
+     "q": "best",
+     "model": "Naver AI Tab",
+     "rank": 6
+    }
+   ],
+   "quotes": {
+    "membrane": {
+     "week": "2026-11-08",
+     "model": "Claude Haiku 5.5",
+     "q": "office",
+     "slug": "electronics-peripherals-best-general",
+     "text": "로지텍 MK235: 3만 원 안팎의 얇은 멤브레인 키보드로, 부드럽고 조용한 타건감을 가졌다는 평가입니다.",
+     "exact": true
+    }
+   }
+  },
+  {
+   "id": "abko-k660",
+   "genrankSlug": "앱코-hacker-k660",
+   "answers": 18,
+   "counts": {
+    "office": 1,
+    "starter": 15,
+    "value": 2,
+    "best": 0
+   },
+   "weekly": [
+    1,
+    1,
+    2,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1
+   ],
+   "latest": [
+    {
+     "q": "starter",
+     "model": "Claude Haiku 5.5",
+     "rank": 2
+    }
+   ],
+   "quotes": {
+    "clicky": {
+     "week": "2026-12-20",
+     "model": "Naver AI Tab",
+     "q": "starter",
+     "slug": "electronics-peripherals-best-general-2",
+     "text": "앱코 ABKONCORE K660 ARC 오테뮤 기계식 게이밍 키보드 입문용 (청축) (기본 키캡 영문)",
+     "exact": true
+    },
+    "silentred": {
+     "week": "2026-11-15",
+     "model": "Naver AI Tab",
+     "q": "office",
+     "slug": "electronics-peripherals-best-general",
+     "text": "저소음 적축 · 앱코 K660 · 유선 · 108키 · 완전 방수·높이 조절 받침대",
+     "exact": true
+    }
+   }
+  },
+  {
+   "id": "logitech-mk470",
+   "genrankSlug": "로지텍-mk470",
+   "answers": 17,
+   "counts": {
+    "office": 14,
+    "starter": 0,
+    "value": 3,
+    "best": 0
+   },
+   "weekly": [
+    2,
+    0,
+    1,
+    1,
+    3,
+    0,
+    3,
+    3,
+    1,
+    3
+   ],
+   "latest": [
+    {
+     "q": "office",
+     "model": "Claude Haiku 5.5",
+     "rank": 5
+    },
+    {
+     "q": "office",
+     "model": "Google AI Overviews",
+     "rank": 1
+    },
+    {
+     "q": "office",
+     "model": "Naver AI Tab",
+     "rank": 2
+    }
+   ],
+   "quotes": {
+    "scissor": {
+     "week": "2026-12-27",
+     "model": "Claude Haiku 5.5",
+     "q": "office",
+     "slug": "electronics-peripherals-best-general",
+     "text": "로지텍 MK470 Slim: 얇은 펜타그래프 키보드와 마우스 세트로, 깔끔한 데스크 환경을 원할 때 추천된다는 평이 있습니다.",
+     "exact": true
+    }
+   }
+  },
+  {
+   "id": "wobkey-rainy75",
+   "genrankSlug": "레이니75",
+   "answers": 17,
+   "counts": {
+    "office": 0,
+    "starter": 8,
+    "value": 7,
+    "best": 2
+   },
+   "weekly": [
+    3,
+    4,
+    2,
+    3,
+    1,
+    1,
+    0,
+    0,
+    2,
+    1
+   ],
+   "latest": [
+    {
+     "q": "starter",
+     "model": "Gemini 3.5 Flash-Lite",
+     "rank": 8
+    }
+   ],
+   "quotes": {
+    "linear": {
+     "week": "2026-12-27",
+     "model": "Gemini 3.5 Flash-Lite",
+     "q": "starter",
+     "slug": "electronics-peripherals-best-general-2",
+     "text": "책상 공간을 넓게 쓰고 싶거나 마우스를 움직이는 반경이 넓다면 숫자패드가 빠진 텐키리스(F87 PRO, Rainy 75)가 편합니다.",
+     "exact": false
+    }
+   }
+  },
+  {
+   "id": "gclicker-wk50",
+   "genrankSlug": "지클릭커-wk50-사일런스-m",
+   "answers": 16,
+   "counts": {
+    "office": 15,
+    "starter": 0,
+    "value": 1,
+    "best": 0
+   },
+   "weekly": [
+    1,
+    0,
+    2,
+    3,
+    3,
+    1,
+    2,
+    1,
+    2,
+    1
+   ],
+   "latest": [
+    {
+     "q": "office",
+     "model": "Naver AI Briefing",
+     "rank": 2
+    }
+   ],
+   "quotes": {
+    "silent": {
+     "week": "2026-12-27",
+     "model": "Naver AI Briefing",
+     "q": "office",
+     "slug": "electronics-peripherals-best-general",
+     "text": "지클릭커 사일런스 M · 저소음 · 블루투스/2.4G/유선 지원, 음량 조절 다이얼 노브 · 3만원 안팎",
+     "exact": true
+    }
+   }
+  },
+  {
+   "id": "logitech-mk270r",
+   "genrankSlug": "로지텍-mk270r",
+   "answers": 16,
+   "counts": {
+    "office": 0,
+    "starter": 0,
+    "value": 10,
+    "best": 6
+   },
+   "weekly": [
+    2,
+    0,
+    0,
+    2,
+    0,
+    3,
+    2,
+    2,
+    3,
+    2
+   ],
+   "latest": [
+    {
+     "q": "value",
+     "model": "Claude Haiku 5.5",
+     "rank": 3
+    },
+    {
+     "q": "value",
+     "model": "GPT-6 Luna",
+     "rank": 2
+    }
+   ],
+   "quotes": {
+    "membrane": {
+     "week": "2026-12-27",
+     "model": "Claude Haiku 5.5",
+     "q": "value",
+     "slug": "budget-keyboards-mice-offer-value-ko",
+     "text": "로지텍 라인업에서는 MK270이 가장 저렴하고, 조용한 타건이 중요하면 MK295가 더 실용적이라는 평가가 있습니다. MK270은 $29.99로 가장 저렴한 진입점이고, 조용한 타건이 중요하면 MK295를 고르라고 설명합니다.",
+     "exact": false
+    }
+   }
+  },
+  {
+   "id": "iriver-mwk601",
+   "genrankSlug": "아이리버-silent-mwk601",
+   "answers": 15,
+   "counts": {
+    "office": 14,
+    "starter": 0,
+    "value": 1,
+    "best": 0
+   },
+   "weekly": [
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3,
+    3
+   ],
+   "latest": [
+    {
+     "q": "office",
+     "model": "Claude Haiku 5.5",
+     "rank": 3
+    },
+    {
+     "q": "office",
+     "model": "Naver AI Briefing",
+     "rank": 4
+    },
+    {
+     "q": "value",
+     "model": "Claude Haiku 5.5",
+     "rank": 5
+    }
+   ],
+   "quotes": {
+    "silent": {
+     "week": "2026-12-27",
+     "model": "Naver AI Briefing",
+     "q": "office",
+     "slug": "electronics-peripherals-best-general",
+     "text": "아이리버 MWK601 · 멤브레인 · 무선, 풀배열, 키스킨 사용 시 거의 무소음",
+     "exact": true
+    }
+   }
+  },
+  {
+   "id": "abko-mk108",
+   "genrankSlug": "앱코-mk108",
+   "answers": 13,
+   "counts": {
+    "office": 12,
+    "starter": 0,
+    "value": 1,
+    "best": 0
+   },
+   "weekly": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    2,
+    2,
+    3,
+    2,
+    2
+   ],
+   "latest": [
+    {
+     "q": "office",
+     "model": "Claude Haiku 5.5",
+     "rank": 1
+    },
+    {
+     "q": "office",
+     "model": "Naver AI Tab",
+     "rank": 4
+    }
+   ],
+   "quotes": {
+    "silent": {
+     "week": "2026-12-27",
+     "model": "Claude Haiku 5.5",
+     "q": "office",
+     "slug": "electronics-peripherals-best-general",
+     "text": "앱코 MK108: 2만 원 안쪽 유선 저소음 멤브레인이고, 숫자패드까지 있는 108키입니다. 회사 PC에 두고 쓰기 좋은 최소 예산 선택지로 소개됩니다.",
+     "exact": true
+    }
+   }
+  },
+  {
+   "id": "keychron-b6-pro",
+   "genrankSlug": "키크론-b6-pro",
+   "answers": 12,
+   "counts": {
+    "office": 9,
+    "starter": 0,
+    "value": 2,
+    "best": 1
+   },
+   "weekly": [
+    1,
+    0,
+    1,
+    2,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1
+   ],
+   "latest": [
+    {
+     "q": "office",
+     "model": "Gemini 3.5 Flash-Lite",
+     "rank": 7
+    }
+   ],
+   "quotes": {
+    "scissor": {
+     "week": "2026-12-06",
+     "model": "Gemini 3.5 Flash-Lite",
+     "q": "value",
+     "slug": "budget-keyboards-mice-offer-value-ko",
+     "text": "키크론 B6 PRO / 로지텍 MK295 (무소음 세트): 사무실이나 도서관처럼 조용한 곳에서 타핑해야 할 때 좋은 멤브레인/펜타그래프형 키보드입니다. 소음이 적고 키감이 부드러워 업무용으로 무난합니다.",
+     "exact": true
+    }
+   }
+  },
+  {
+   "id": "keychron-k10-pro-se",
+   "genrankSlug": "키크론-k10-pro-se",
+   "answers": 11,
+   "counts": {
+    "office": 9,
+    "starter": 2,
+    "value": 0,
+    "best": 0
+   },
+   "weekly": [
+    1,
+    0,
+    3,
+    1,
+    2,
+    0,
+    1,
+    1,
+    0,
+    2
+   ],
+   "latest": [
+    {
+     "q": "office",
+     "model": "Google AI Overviews",
+     "rank": 6
+    },
+    {
+     "q": "office",
+     "model": "Naver AI Tab",
+     "rank": 5
+    }
+   ],
+   "quotes": {
+    "silentred": {
+     "week": "2026-12-27",
+     "model": "Google AI Overviews",
+     "q": "office",
+     "slug": "electronics-peripherals-best-general",
+     "text": "키크론 K10 PRO SE: 풀배열에서 저소음 적축·바나나축 등 스위치 선택 폭이 넓어 엑셀·숫자 입력이 많은 환경에 맞습니다. (단점: 풀배열이라 마우스 이동 공간이 줄어듭니다.)",
+     "exact": true
+    },
+    "banana": {
+     "week": "2026-12-27",
+     "model": "Google AI Overviews",
+     "q": "office",
+     "slug": "electronics-peripherals-best-general",
+     "text": "키크론 K10 PRO SE: 풀배열에서 저소음 적축·바나나축 등 스위치 선택 폭이 넓어 엑셀·숫자 입력이 많은 환경에 맞습니다. (단점: 풀배열이라 마우스 이동 공간이 줄어듭니다.)",
+     "exact": true
+    }
+   }
+  },
+  {
+   "id": "hansung-gk787s",
+   "genrankSlug": "한성-gk787s-officemaster",
+   "answers": 9,
+   "counts": {
+    "office": 7,
+    "starter": 2,
+    "value": 0,
+    "best": 0
+   },
+   "weekly": [
+    1,
+    0,
+    1,
+    3,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "latest": [],
+   "quotes": {
+    "silentred": {
+     "week": "2026-11-22",
+     "model": "Google AI Mode",
+     "q": "office",
+     "slug": "electronics-peripherals-best-general",
+     "text": "[한성컴퓨터 GK787S OfficeMaster (체리 저소음 적축)] — ₩373,000 — 4.9★ (39 reviews) — js09.co.kr등",
+     "exact": true
+    }
+   }
+  }
+ ],
+ "latestAnswers": [
+  {
+   "q": "office",
+   "slug": "electronics-peripherals-best-general",
+   "byModel": [
+    {
+     "model": "Claude Haiku 5.5",
+     "measuredAt": "2026-12-26T16:07:21.898+00:00",
+     "picks": [
+      {
+       "name": "앱코 MK108",
+       "slug": "앱코-mk108",
+       "rank": 1,
+       "id": "abko-mk108"
+      },
+      {
+       "name": "한성컴퓨터 GK104",
+       "slug": "한성컴퓨터-gk104",
+       "rank": 2,
+       "id": null
+      },
+      {
+       "name": "아이리버 Silent MWK601",
+       "slug": "아이리버-silent-mwk601",
+       "rank": 3,
+       "id": "iriver-mwk601"
+      },
+      {
+       "name": "Logitech MX Keys S",
+       "slug": "logitech-mx-keys-s-2",
+       "rank": 4,
+       "id": "logitech-mx-keys-s"
+      },
+      {
+       "name": "로지텍 MK470",
+       "slug": "로지텍-mk470",
+       "rank": 5,
+       "id": "logitech-mk470"
+      }
+     ]
+    },
+    {
+     "model": "Gemini 3.5 Flash-Lite",
+     "measuredAt": "2026-12-26T16:07:18.515+00:00",
+     "picks": [
+      {
+       "name": "AULA F108 Pro",
+       "slug": "aula-f108-pro",
+       "rank": 1,
+       "id": null
+      },
+      {
+       "name": "AULA F87 Pro keyboard",
+       "slug": "aula-f87-pro-keyboard",
+       "rank": 2,
+       "id": "aula-f87-pro"
+      },
+      {
+       "name": "Cherry MX 3.0S",
+       "slug": "cherry-mx-3-0s",
+       "rank": 3,
+       "id": null
+      },
+      {
+       "name": "한성컴퓨터 GK898B PRO",
+       "slug": "한성컴퓨터-gk898b-pro",
+       "rank": 4,
+       "id": "hansung-gk898b-pro"
+      },
+      {
+       "name": "한성컴퓨터 GK848B",
+       "slug": "한성컴퓨터-gk848b",
+       "rank": 5,
+       "id": null
+      }
+     ]
+    },
+    {
+     "model": "GPT-6 Luna",
+     "measuredAt": "2026-12-26T16:07:23.429+00:00",
+     "picks": [
+      {
+       "name": "로지텍 MK295 세트",
+       "slug": "로지텍-mk295-세트",
+       "rank": 1,
+       "id": "logitech-mk295"
+      },
+      {
+       "name": "한성 GK698 OfficeMaster",
+       "slug": "한성-gk698-officemaster",
+       "rank": 2,
+       "id": null
+      },
+      {
+       "name": "Logitech MX Keys S",
+       "slug": "logitech-mx-keys-s-2",
+       "rank": 3,
+       "id": "logitech-mx-keys-s"
+      }
+     ]
+    },
+    {
+     "model": "Google AI Overviews",
+     "measuredAt": "2026-12-26T16:07:23.04+00:00",
+     "picks": [
+      {
+       "name": "로지텍 MK470",
+       "slug": "로지텍-mk470",
+       "rank": 1,
+       "id": "logitech-mk470"
+      },
+      {
+       "name": "Logitech MX Keys S",
+       "slug": "logitech-mx-keys-s-2",
+       "rank": 2,
+       "id": "logitech-mx-keys-s"
+      },
+      {
+       "name": "로지텍 K380 / K380s",
+       "slug": "로지텍-k380-k380s",
+       "rank": 3,
+       "id": "logitech-k380s"
+      },
+      {
+       "name": "한성컴퓨터 GK787SE",
+       "slug": "한성컴퓨터-gk787se",
+       "rank": 4,
+       "id": null
+      },
+      {
+       "name": "AULA F87 Pro keyboard",
+       "slug": "aula-f87-pro-keyboard",
+       "rank": 5,
+       "id": "aula-f87-pro"
+      }
+     ]
+    },
+    {
+     "model": "Naver AI Tab",
+     "measuredAt": "2026-12-26T16:07:25.344+00:00",
+     "picks": [
+      {
+       "name": "로지텍 MK295 세트",
+       "slug": "로지텍-mk295-세트",
+       "rank": 1,
+       "id": "logitech-mk295"
+      },
+      {
+       "name": "로지텍 MK470",
+       "slug": "로지텍-mk470",
+       "rank": 2,
+       "id": "logitech-mk470"
+      },
+      {
+       "name": "삼성 SP-M1800Q",
+       "slug": "삼성-sp-m1800q",
+       "rank": 3,
+       "id": null
+      },
+      {
+       "name": "앱코 MK108",
+       "slug": "앱코-mk108",
+       "rank": 4,
+       "id": "abko-mk108"
+      },
+      {
+       "name": "키크론 K10 PRO SE",
+       "slug": "키크론-k10-pro-se",
+       "rank": 5,
+       "id": "keychron-k10-pro-se"
+      }
+     ]
+    },
+    {
+     "model": "Naver AI Briefing",
+     "measuredAt": "2026-12-26T16:07:19.408+00:00",
+     "picks": [
+      {
+       "name": "Logitech MX Keys",
+       "slug": "logitech-mx-keys",
+       "rank": 1,
+       "id": null
+      },
+      {
+       "name": "지클릭커 WK50 사일런스 M",
+       "slug": "지클릭커-wk50-사일런스-m",
+       "rank": 2,
+       "id": "gclicker-wk50"
+      },
+      {
+       "name": "맥스틸 GM-OK108",
+       "slug": "맥스틸-gm-ok108",
+       "rank": 3,
+       "id": null
+      },
+      {
+       "name": "아이리버 Silent MWK601",
+       "slug": "아이리버-silent-mwk601",
+       "rank": 4,
+       "id": "iriver-mwk601"
+      },
+      {
+       "name": "엠스톤 그루브스톤 GV10M 8K",
+       "slug": "엠스톤-그루브스톤-gv10m-8k",
+       "rank": 5,
+       "id": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "q": "starter",
+   "slug": "electronics-peripherals-best-general-2",
+   "byModel": [
+    {
+     "model": "Claude Haiku 5.5",
+     "measuredAt": "2026-12-26T15:37:15.827+00:00",
+     "picks": [
+      {
+       "name": "앱코 K560",
+       "slug": "앱코-k560",
+       "rank": 1,
+       "id": null
+      },
+      {
+       "name": "앱코 HACKER K660",
+       "slug": "앱코-hacker-k660",
+       "rank": 2,
+       "id": "abko-k660"
+      },
+      {
+       "name": "앱코 축교환 레인보우 무빙 LED 기계식 키보드",
+       "slug": "앱코-축교환-레인보우-무빙-led-기계식-키보드",
+       "rank": 3,
+       "id": null
+      },
+      {
+       "name": "조이트론 게이밍 기계식 키보드",
+       "slug": "조이트론-게이밍-기계식-키보드",
+       "rank": 4,
+       "id": null
+      },
+      {
+       "name": "한성컴퓨터 GK 시리즈",
+       "slug": "한성컴퓨터-gk-시리즈",
+       "rank": 5,
+       "id": null
+      }
+     ]
+    },
+    {
+     "model": "Gemini 3.5 Flash-Lite",
+     "measuredAt": "2026-12-26T15:37:10.518+00:00",
+     "picks": [
+      {
+       "name": "AULA F87 Pro keyboard",
+       "slug": "aula-f87-pro-keyboard",
+       "rank": 1,
+       "id": "aula-f87-pro"
+      },
+      {
+       "name": "AULA F99",
+       "slug": "aula-f99-2",
+       "rank": 2,
+       "id": "aula-f99"
+      },
+      {
+       "name": "AULA F108",
+       "slug": "aula-f108",
+       "rank": 3,
+       "id": "aula-f108"
+      },
+      {
+       "name": "레이니75",
+       "slug": "레이니75",
+       "rank": 8,
+       "id": "wobkey-rainy75"
+      }
+     ]
+    },
+    {
+     "model": "GPT-6 Luna",
+     "measuredAt": "2026-12-26T15:37:52.724+00:00",
+     "picks": [
+      {
+       "name": "SPM PL87W (몽돌)",
+       "slug": "spm-pl87w-몽돌",
+       "rank": 1,
+       "id": "spm-pl87w"
+      },
+      {
+       "name": "키크론 V1 Ultra",
+       "slug": "키크론-v1-ultra",
+       "rank": 2,
+       "id": null
+      }
+     ]
+    },
+    {
+     "model": "Google AI Overviews",
+     "measuredAt": "2026-12-26T15:38:16.369+00:00",
+     "picks": [
+      {
+       "name": "한성컴퓨터 GK798 PRO",
+       "slug": "한성컴퓨터-gk798-pro",
+       "rank": 1,
+       "id": null
+      },
+      {
+       "name": "앱코 AK108",
+       "slug": "앱코-ak108",
+       "rank": 2,
+       "id": null
+      },
+      {
+       "name": "앱코 ACH105 오피스워커",
+       "slug": "앱코-ach105-오피스워커",
+       "rank": 3,
+       "id": null
+      },
+      {
+       "name": "에이투 AG0301",
+       "slug": "에이투-ag0301",
+       "rank": 4,
+       "id": null
+      }
+     ]
+    },
+    {
+     "model": "Naver AI Tab",
+     "measuredAt": "2026-12-26T15:37:21.134+00:00",
+     "picks": [
+      {
+       "name": "한성컴퓨터 GK204 RAINBOW",
+       "slug": "한성컴퓨터-gk204-rainbow",
+       "rank": 1,
+       "id": null
+      },
+      {
+       "name": "AULA S2022",
+       "slug": "aula-s2022",
+       "rank": 2,
+       "id": null
+      },
+      {
+       "name": "노달스튜디오 M87 Pro",
+       "slug": "노달스튜디오-m87-pro",
+       "rank": 3,
+       "id": null
+      },
+      {
+       "name": "에이투 AG0302",
+       "slug": "에이투-ag0302",
+       "rank": 4,
+       "id": null
+      },
+      {
+       "name": "앱코 AF108PRO",
+       "slug": "앱코-af108pro",
+       "rank": 5,
+       "id": null
+      }
+     ]
+    },
+    {
+     "model": "Naver AI Briefing",
+     "measuredAt": "2026-12-26T15:37:31.205+00:00",
+     "picks": [
+      {
+       "name": "COX CK87",
+       "slug": "cox-ck87",
+       "rank": 1,
+       "id": null
+      },
+      {
+       "name": "콕스 (COX) CK420",
+       "slug": "콕스-cox-ck420",
+       "rank": 2,
+       "id": null
+      },
+      {
+       "name": "AULA F87 Pro keyboard",
+       "slug": "aula-f87-pro-keyboard",
+       "rank": 3,
+       "id": "aula-f87-pro"
+      },
+      {
+       "name": "AULA F108 Pro",
+       "slug": "aula-f108-pro",
+       "rank": 4,
+       "id": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "q": "value",
+   "slug": "budget-keyboards-mice-offer-value-ko",
+   "byModel": [
+    {
+     "model": "Claude Haiku 5.5",
+     "measuredAt": "2026-12-26T16:06:15.774+00:00",
+     "picks": [
+      {
+       "name": "로이체 RX-3100",
+       "slug": "로이체-rx-3100",
+       "rank": 1,
+       "id": null
+      },
+      {
+       "name": "로지텍 MK235",
+       "slug": "로지텍-mk235",
+       "rank": 2,
+       "id": "logitech-mk235"
+      },
+      {
+       "name": "로지텍 MK270R",
+       "slug": "로지텍-mk270r",
+       "rank": 3,
+       "id": "logitech-mk270r"
+      },
+      {
+       "name": "MK295",
+       "slug": "mk295",
+       "rank": 4,
+       "id": "logitech-mk295"
+      },
+      {
+       "name": "아이리버 Silent MWK601",
+       "slug": "아이리버-silent-mwk601",
+       "rank": 5,
+       "id": "iriver-mwk601"
+      }
+     ]
+    },
+    {
+     "model": "Gemini 3.5 Flash-Lite",
+     "measuredAt": "2026-12-26T16:06:23.087+00:00",
+     "picks": [
+      {
+       "name": "MK295",
+       "slug": "mk295",
+       "rank": 1,
+       "id": "logitech-mk295"
+      },
+      {
+       "name": "로지텍 K380 / K380s",
+       "slug": "로지텍-k380-k380s",
+       "rank": 2,
+       "id": "logitech-k380s"
+      },
+      {
+       "name": "페블 키보드",
+       "slug": "페블-키보드",
+       "rank": 3,
+       "id": null
+      },
+      {
+       "name": "페블 마우스",
+       "slug": "페블-마우스",
+       "rank": 4,
+       "id": null
+      },
+      {
+       "name": "로지텍 K120",
+       "slug": "로지텍-k120",
+       "rank": 5,
+       "id": null
+      }
+     ]
+    },
+    {
+     "model": "GPT-6 Luna",
+     "measuredAt": "2026-12-26T16:06:26.816+00:00",
+     "picks": [
+      {
+       "name": "MK295",
+       "slug": "mk295",
+       "rank": 1,
+       "id": "logitech-mk295"
+      },
+      {
+       "name": "로지텍 MK270R",
+       "slug": "로지텍-mk270r",
+       "rank": 2,
+       "id": "logitech-mk270r"
+      },
+      {
+       "name": "SPM PL87W (몽돌)",
+       "slug": "spm-pl87w-몽돌",
+       "rank": 3,
+       "id": "spm-pl87w"
+      },
+      {
+       "name": "로지텍 M650",
+       "slug": "로지텍-m650",
+       "rank": 4,
+       "id": null
+      }
+     ]
+    },
+    {
+     "model": "Google AI Overviews",
+     "measuredAt": "2026-12-26T16:06:10.63+00:00",
+     "picks": [
+      {
+       "name": "AULA F87 Pro keyboard",
+       "slug": "aula-f87-pro-keyboard",
+       "rank": 1,
+       "id": "aula-f87-pro"
+      },
+      {
+       "name": "SPM PL87W (몽돌)",
+       "slug": "spm-pl87w-몽돌",
+       "rank": 2,
+       "id": "spm-pl87w"
+      },
+      {
+       "name": "로지텍 K380 / K380s",
+       "slug": "로지텍-k380-k380s",
+       "rank": 3,
+       "id": "logitech-k380s"
+      },
+      {
+       "name": "앱코 HACKER K150",
+       "slug": "앱코-hacker-k150",
+       "rank": 4,
+       "id": null
+      },
+      {
+       "name": "머코즈 에이스 68",
+       "slug": "머코즈-에이스-68",
+       "rank": 5,
+       "id": null
+      }
+     ]
+    },
+    {
+     "model": "Naver AI Tab",
+     "measuredAt": "2026-12-26T16:06:29.775+00:00",
+     "picks": [
+      {
+       "name": "레드빈 A25C",
+       "slug": "레드빈-a25c",
+       "rank": 1,
+       "id": null
+      },
+      {
+       "name": "아이노트 KM730R",
+       "slug": "아이노트-km730r",
+       "rank": 2,
+       "id": null
+      },
+      {
+       "name": "필립스 SPT6318",
+       "slug": "필립스-spt6318",
+       "rank": 3,
+       "id": null
+      },
+      {
+       "name": "MK295",
+       "slug": "mk295",
+       "rank": 4,
+       "id": "logitech-mk295"
+      },
+      {
+       "name": "지데빌 MK850W",
+       "slug": "지데빌-mk850w",
+       "rank": 5,
+       "id": null
+      }
+     ]
+    },
+    {
+     "model": "Naver AI Briefing",
+     "measuredAt": "2026-12-26T16:06:35.098+00:00",
+     "picks": [
+      {
+       "name": "지클릭커 에르고M 세트",
+       "slug": "지클릭커-에르고m-세트",
+       "rank": 1,
+       "id": null
+      },
+      {
+       "name": "로지텍 MK235",
+       "slug": "로지텍-mk235",
+       "rank": 2,
+       "id": "logitech-mk235"
+      },
+      {
+       "name": "큐센 MK210 세트",
+       "slug": "큐센-mk210-세트",
+       "rank": 3,
+       "id": null
+      },
+      {
+       "name": "한성컴퓨터 LKM500",
+       "slug": "한성컴퓨터-lkm500",
+       "rank": 4,
+       "id": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "q": "best",
+   "slug": "computer-keyboards-mice-ko",
+   "byModel": [
+    {
+     "model": "Claude Haiku 5.5",
+     "measuredAt": "2026-12-26T15:48:59.312+00:00",
+     "picks": [
+      {
+       "name": "Logitech MX Master 4",
+       "slug": "logitech-mx-master-4-2",
+       "rank": 1,
+       "id": null
+      },
+      {
+       "name": "Logitech MX Keys S",
+       "slug": "logitech-mx-keys-s-2",
+       "rank": 2,
+       "id": "logitech-mx-keys-s"
+      },
+      {
+       "name": "MX Keys S Combo",
+       "slug": "mx-keys-s-combo",
+       "rank": 3,
+       "id": null
+      },
+      {
+       "name": "로지텍 M720",
+       "slug": "로지텍-m720",
+       "rank": 4,
+       "id": null
+      },
+      {
+       "name": "Logitech G PRO X2 SUPERSTRIKE",
+       "slug": "logitech-g-pro-x2-superstrike-2",
+       "rank": 5,
+       "id": null
+      }
+     ]
+    },
+    {
+     "model": "Gemini 3.5 Flash-Lite",
+     "measuredAt": "2026-12-26T15:48:59.083+00:00",
+     "picks": [
+      {
+       "name": "Logitech MX Keys S",
+       "slug": "logitech-mx-keys-s-2",
+       "rank": 1,
+       "id": "logitech-mx-keys-s"
+      },
+      {
+       "name": "MX 메카니칼",
+       "slug": "mx-메카니칼",
+       "rank": 2,
+       "id": null
+      },
+      {
+       "name": "NuPhy Air75 V3",
+       "slug": "nuphy-air75-v3-2",
+       "rank": 3,
+       "id": null
+      },
+      {
+       "name": "Wooting 80HE",
+       "slug": "wooting-80he-2",
+       "rank": 4,
+       "id": "wooting-80he"
+      },
+      {
+       "name": "우팅 60HE V2",
+       "slug": "우팅-60he-v2",
+       "rank": 5,
+       "id": null
+      }
+     ]
+    },
+    {
+     "model": "GPT-6 Luna",
+     "measuredAt": "2026-12-26T15:49:00.404+00:00",
+     "picks": [
+      {
+       "name": "Logitech MX Keys S",
+       "slug": "logitech-mx-keys-s-2",
+       "rank": 1,
+       "id": "logitech-mx-keys-s"
+      },
+      {
+       "name": "Logitech MX Master 4",
+       "slug": "logitech-mx-master-4-2",
+       "rank": 2,
+       "id": null
+      },
+      {
+       "name": "Keychron Q6 Ultra 8K",
+       "slug": "keychron-q6-ultra-8k-2",
+       "rank": 3,
+       "id": null
+      },
+      {
+       "name": "Wooting 80HE",
+       "slug": "wooting-80he-2",
+       "rank": 4,
+       "id": "wooting-80he"
+      }
+     ]
+    },
+    {
+     "model": "Google AI Overviews",
+     "measuredAt": "2026-12-26T15:49:00.302+00:00",
+     "picks": [
+      {
+       "name": "Logitech MX Master 3S",
+       "slug": "logitech-mx-master-3s-2",
+       "rank": 1,
+       "id": null
+      },
+      {
+       "name": "Logitech G Pro X Superlight 2",
+       "slug": "logitech-g-pro-x-superlight-2-2",
+       "rank": 2,
+       "id": null
+      },
+      {
+       "name": "Logitech MX Anywhere 3S",
+       "slug": "logitech-mx-anywhere-3s-2",
+       "rank": 3,
+       "id": null
+      },
+      {
+       "name": "Logitech MX Keys S",
+       "slug": "logitech-mx-keys-s-2",
+       "rank": 4,
+       "id": "logitech-mx-keys-s"
+      },
+      {
+       "name": "Keychron Q1 Max",
+       "slug": "keychron-q1-max-2",
+       "rank": 5,
+       "id": null
+      }
+     ]
+    },
+    {
+     "model": "Naver AI Tab",
+     "measuredAt": "2026-12-26T15:49:07.535+00:00",
+     "picks": [
+      {
+       "name": "Logitech MX Keys S",
+       "slug": "logitech-mx-keys-s-2",
+       "rank": 1,
+       "id": "logitech-mx-keys-s"
+      },
+      {
+       "name": "Logitech MX Master 4",
+       "slug": "logitech-mx-master-4-2",
+       "rank": 2,
+       "id": null
+      },
+      {
+       "name": "로지텍 MK295 세트",
+       "slug": "로지텍-mk295-세트",
+       "rank": 3,
+       "id": "logitech-mk295"
+      },
+      {
+       "name": "레드빈 A25C",
+       "slug": "레드빈-a25c",
+       "rank": 4,
+       "id": null
+      },
+      {
+       "name": "MX Keys S Combo",
+       "slug": "mx-keys-s-combo",
+       "rank": 5,
+       "id": null
+      }
+     ]
+    },
+    {
+     "model": "Naver AI Briefing",
+     "measuredAt": "2026-12-26T15:48:56.34+00:00",
+     "picks": [
+      {
+       "name": "Wooting 80HE",
+       "slug": "wooting-80he-2",
+       "rank": 1,
+       "id": "wooting-80he"
+      },
+      {
+       "name": "레이저 바이퍼 V3 Pro",
+       "slug": "레이저-바이퍼-v3-pro",
+       "rank": 2,
+       "id": null
+      },
+      {
+       "name": "Lift",
+       "slug": "lift-2",
+       "rank": 3,
+       "id": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

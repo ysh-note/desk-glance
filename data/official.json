@@ -1,0 +1,168 @@
+{
+  "note": "제조사는 고정된 타건음 dB를 공개하지 않는다. 여기의 구조 코드는 30cm 참고 음향 대역(lib/acoustics.mjs)을 고르는 데만 쓴다. basis가 cited면 그 축·구조 이름이 GenRank에 저장된 AI 답변이나 인용 제목에 실제로 나온다는 뜻이고, assumed면 제품군 특성으로 분류한 값이라 주문 전 확인이 필요하다. entitySlug는 축마다 실제 상품이 달라 GenRank 제품 페이지도 다른 경우에만 적는다.",
+  "urlKinds": {
+    "official": "제조사 페이지",
+    "danawa_product": "다나와 제품 페이지"
+  },
+  "items": [
+    {
+      "id": "aula-f87-pro", "name": "AULA F87 Pro", "brand": "AULA", "matchType": "exact_model",
+      "entities": ["aula-f87-pro-keyboard", "aula-f87-pro-독거미-키보드", "aula-f87-pro-저소음-피치축", "aula-f87pro-유선-독거미-한글-기계식-키보드-펀키스-국내-정품"],
+      "match": "F87 ?Pro",
+      "switches": [
+        { "id": "hoemok", "name": "기본 회목축", "structure": "mech_linear", "basis": "cited", "find": "회목" },
+        { "id": "peach", "name": "저소음 피치축", "structure": "silent_linear", "basis": "cited", "find": "피치" },
+        { "id": "bada", "name": "저소음 바다축", "structure": "silent_linear", "basis": "cited", "find": "바다" }
+      ],
+      "url": "https://prod.danawa.com/info/?pcode=61437527", "urlKind": "danawa_product",
+      "note": "같은 이름으로 저소음 축과 일반 축이 함께 팔립니다."
+    },
+    {
+      "id": "logitech-mk295", "name": "로지텍 MK295", "brand": "Logitech", "matchType": "exact_model",
+      "entities": ["mk295", "로지텍-mk295-세트"], "match": "MK295",
+      "switches": [{ "id": "silent", "name": "저소음 멤브레인", "structure": "silent_membrane", "basis": "cited", "find": "멤브레인" }],
+      "url": "https://www.logitech.com/ko-kr/shop/p/mk295-keyboard-mouse-combo.920-009832", "urlKind": "official",
+      "note": "축 옵션이 없는 키보드·마우스 세트입니다."
+    },
+    {
+      "id": "logitech-mx-keys-s", "name": "로지텍 MX Keys S", "brand": "Logitech", "matchType": "exact_model",
+      "entities": ["logitech-mx-keys-s-2"], "match": "MX ?Keys ?S(?! ?Combo| ?콤보)",
+      "switches": [{ "id": "scissor", "name": "팬터그래프", "structure": "scissor", "basis": "cited", "find": "팬터그래프|펜타그래프|시저" }],
+      "url": "https://www.logitech.com/ko-kr/shop/p/mx-keys-s", "urlKind": "official",
+      "note": "축 옵션이 없습니다."
+    },
+    {
+      "id": "aula-f108", "name": "AULA F108", "brand": "AULA", "matchType": "series_representative",
+      "entities": ["aula-f108", "aula-f108-저소음-바다축"], "match": "F108(?! ?Pro)",
+      "switches": [
+        { "id": "linear", "name": "일반 리니어축", "structure": "mech_linear", "basis": "assumed" },
+        { "id": "bada", "name": "저소음 바다축", "structure": "silent_linear", "basis": "cited", "find": "바다" },
+        { "id": "cotton", "name": "저소음 솜사탕축", "structure": "silent_linear", "basis": "cited", "find": "솜사탕" }
+      ],
+      "url": "https://aulakeyboard.com/product/aula-f108/", "urlKind": "official",
+      "note": "F108과 F108 Pro는 다른 모델입니다. 여기서는 F108만 셉니다."
+    },
+    {
+      "id": "logitech-k380s", "name": "로지텍 Pebble Keys 2 K380s", "brand": "Logitech", "matchType": "series_representative",
+      "entities": ["로지텍-pebble-keys-2-k380s", "로지텍-k380-k380s", "logitech-k380s-2"], "match": "K380",
+      "switches": [{ "id": "scissor", "name": "팬터그래프", "structure": "scissor", "basis": "cited", "find": "팬터그래프|펜타그래프|시저" }],
+      "url": "https://www.logitech.com/ko-kr/shop/p/pebble-keys-2", "urlKind": "official",
+      "note": "GenRank가 K380과 K380s를 한 항목으로 묶은 답변도 함께 셉니다."
+    },
+    {
+      "id": "wooting-80he", "name": "Wooting 80HE", "brand": "Wooting", "matchType": "exact_model",
+      "entities": ["wooting-80he-2", "우팅-80he"], "match": "80HE(?!\\+)",
+      "switches": [{ "id": "magnet", "name": "자석축(홀 이펙트)", "structure": "mech_linear", "basis": "cited", "find": "자석|자성|홀 ?이펙트" }],
+      "url": "https://wooting.io/wooting-80he", "urlKind": "official",
+      "note": "게이밍용으로 추천된 제품이며 저소음 제품이 아닙니다."
+    },
+    {
+      "id": "hansung-gk898b-pro", "name": "한성컴퓨터 GK898B PRO", "brand": "한성컴퓨터", "matchType": "exact_model",
+      "entities": ["한성컴퓨터-gk898b-pro"], "match": "GK898B ?PRO",
+      "switches": [{ "id": "ec35", "name": "무접점 35g", "structure": "electro_capacitive", "basis": "cited", "find": "35g|무접점" }],
+      "url": "https://prod.danawa.com/info/?pcode=47591774", "urlKind": "danawa_product",
+      "note": "키압 옵션은 판매 페이지에서 확인하세요."
+    },
+    {
+      "id": "aula-f99", "name": "AULA F99", "brand": "AULA", "matchType": "exact_model",
+      "entities": ["aula-f99-2", "f99"], "match": "F99(?! ?Pro)",
+      "switches": [
+        { "id": "hoemok", "name": "회목축", "structure": "mech_linear", "basis": "cited", "find": "회목" },
+        { "id": "bada", "name": "저소음 바다축", "structure": "silent_linear", "basis": "cited", "find": "바다" },
+        { "id": "peach", "name": "저소음 피치축", "structure": "silent_linear", "basis": "cited", "find": "피치" }
+      ],
+      "url": "https://aulakeyboard.com/product/aula-f99/", "urlKind": "official",
+      "note": "같은 이름으로 저소음 축과 일반 축이 함께 추천됩니다."
+    },
+    {
+      "id": "spm-pl87w", "name": "SPM PL87W (몽돌)", "brand": "SPM", "matchType": "exact_model",
+      "entities": ["spm-pl87w-몽돌", "spm-몽돌87"], "match": "PL87W?|몽돌",
+      "switches": [{ "id": "mongdol", "name": "몽돌축", "structure": "mech_linear", "basis": "assumed", "find": "몽돌|리니어" }],
+      "url": "https://prod.danawa.com/info/?pcode=72911783", "urlKind": "danawa_product",
+      "note": "Gemini는 저소음 스위치로, GPT-6 Luna는 리니어 계열로 설명했습니다. 저소음 표기가 확인되지 않아 일반 리니어로 계산합니다."
+    },
+    {
+      "id": "logitech-mk235", "name": "로지텍 MK235", "brand": "Logitech", "matchType": "exact_model",
+      "entities": ["로지텍-mk235", "mk235-wireless-combo"], "match": "MK235",
+      "switches": [{ "id": "membrane", "name": "일반 멤브레인", "structure": "standard_membrane", "basis": "cited", "find": "멤브레인" }],
+      "url": "https://www.logitech.com/ko-kr/shop/p/mk235-durable-keyboard-mouse", "urlKind": "official",
+      "note": "축 옵션이 없는 키보드·마우스 세트입니다."
+    },
+    {
+      "id": "abko-k660", "name": "앱코 HACKER K660", "brand": "앱코", "matchType": "series_representative",
+      "entities": ["앱코-hacker-k660", "앱코-k660-arc", "앱코-k660-arc-청축", "앱코-abkoncore-k660-arc-오테뮤-기계식-게이밍-키보드-입문용-청축"], "match": "K660",
+      "switches": [
+        { "id": "clicky", "name": "청축 (K660 ARC)", "structure": "mech_clicky", "basis": "cited", "find": "청축", "entitySlug": "앱코-k660-arc" },
+        { "id": "silentred", "name": "무소음 적축 (해커 K660)", "structure": "silent_linear", "basis": "cited", "find": "무소음 적축|저소음 적축", "entitySlug": "앱코-hacker-k660" }
+      ],
+      "url": "https://prod.danawa.com/info/?pcode=5221479", "urlKind": "danawa_product",
+      "note": "청축은 K660 ARC, 무소음 적축은 해커 K660입니다. AI 답변 본문은 둘 다 ‘앱코 K660’으로 줄여 부릅니다."
+    },
+    {
+      "id": "logitech-mk470", "name": "로지텍 MK470", "brand": "Logitech", "matchType": "exact_model",
+      "entities": ["로지텍-mk470", "로지텍-mk470-슬림-무선-키보드-마우스-세트"], "match": "MK470",
+      "switches": [{ "id": "scissor", "name": "팬터그래프", "structure": "scissor", "basis": "cited", "find": "팬터그래프|펜타그래프|시저" }],
+      "url": "https://www.logitech.com/ko-kr/shop/p/mk470-slim-wireless-keyboard-mouse", "urlKind": "official",
+      "note": "무소음 표기는 마우스에 붙은 것이라는 AI 답변도 있습니다."
+    },
+    {
+      "id": "wobkey-rainy75", "name": "WOBKEY 레이니75", "brand": "WOBKEY", "matchType": "series_representative",
+      "entities": ["레이니75", "wob-레이니-75"], "match": "Rainy ?75|레이니 ?75",
+      "switches": [{ "id": "linear", "name": "일반 리니어축", "structure": "mech_linear", "basis": "assumed" }],
+      "url": "https://www.wobkey.com/products/rainy75", "urlKind": "official",
+      "note": "AI 답변에는 축 이름이 나오지 않아 일반 리니어로 계산합니다."
+    },
+    {
+      "id": "gclicker-wk50", "name": "지클릭커 WK50 사일런스 M", "brand": "지클릭커", "matchType": "exact_model",
+      "entities": ["지클릭커-wk50-사일런스-m", "지클릭커-wk50"], "match": "WK50|지클릭커 사일런스 M",
+      "switches": [{ "id": "silent", "name": "무소음축(플런저)", "structure": "plunger_silent", "basis": "assumed", "find": "무소음|저소음" }],
+      "url": "https://prod.danawa.com/info/?pcode=66047636", "urlKind": "danawa_product",
+      "note": "AI 답변은 ‘무소음축’이라고만 적어 플런저 구조는 확인이 필요합니다."
+    },
+    {
+      "id": "logitech-mk270r", "name": "로지텍 MK270R", "brand": "Logitech", "matchType": "exact_model",
+      "entities": ["로지텍-mk270r"], "match": "MK270",
+      "switches": [{ "id": "membrane", "name": "일반 멤브레인", "structure": "standard_membrane", "basis": "assumed", "find": "멤브레인" }],
+      "url": "https://www.logitech.com/ko-kr/shop/p/mk270-wireless-keyboard-mouse", "urlKind": "official",
+      "note": "GPT-6 Luna는 무소음이 장점인 모델이 아니라고 설명했습니다."
+    },
+    {
+      "id": "iriver-mwk601", "name": "아이리버 Silent MWK601", "brand": "아이리버", "matchType": "exact_model",
+      "entities": ["아이리버-silent-mwk601"], "match": "MWK601",
+      "switches": [{ "id": "silent", "name": "저소음 멤브레인", "structure": "silent_membrane", "basis": "cited", "find": "멤브레인" }],
+      "url": "https://prod.danawa.com/info/?pcode=101630081", "urlKind": "danawa_product",
+      "note": "거의 무소음이라는 답변은 키스킨을 씌웠을 때 기준입니다."
+    },
+    {
+      "id": "abko-mk108", "name": "앱코 MK108", "brand": "앱코", "matchType": "exact_model",
+      "entities": ["앱코-mk108"], "match": "MK108(?!W)",
+      "switches": [{ "id": "silent", "name": "저소음 멤브레인", "structure": "silent_membrane", "basis": "cited", "find": "멤브레인" }],
+      "url": "https://prod.danawa.com/info/?pcode=38346917", "urlKind": "danawa_product",
+      "note": "무선 모델 MK108W는 따로 셉니다."
+    },
+    {
+      "id": "keychron-b6-pro", "name": "키크론 B6 Pro", "brand": "키크론", "matchType": "exact_model",
+      "entities": ["키크론-b6-pro", "keychron-b6-pro-2", "키크론-b6-pro-저소음-블루투스-키보드-사무용-무선-키보드"], "match": "B6 ?Pro",
+      "switches": [{ "id": "scissor", "name": "팬터그래프", "structure": "scissor", "basis": "cited", "find": "팬터그래프|펜타그래프|시저" }],
+      "url": "https://www.keychron.com/products/keychron-b6-pro-ultra-slim-wireless-keyboard", "urlKind": "official",
+      "note": "축 옵션이 없습니다."
+    },
+    {
+      "id": "keychron-k10-pro-se", "name": "키크론 K10 Pro SE", "brand": "키크론", "matchType": "exact_model",
+      "entities": ["키크론-k10-pro-se", "키크론-k10-pro-se-저소음적축", "키크론-k10-pro-se-레트로-바나나축-무선-기계식-키보드-애플-맥북-사무용-저소음"], "match": "K10 ?PRO ?SE(?!2)",
+      "switches": [
+        { "id": "silentred", "name": "저소음 적축", "structure": "silent_linear", "basis": "cited", "find": "저소음 ?적축" },
+        { "id": "banana", "name": "저소음 바나나축", "structure": "silent_linear", "basis": "cited", "find": "바나나" }
+      ],
+      "url": "https://keychron.kr/products/k10pro_se", "urlKind": "official",
+      "note": "바나나축은 구분감이 있는 저소음 축이라 저소음 기계식 대역으로 함께 계산합니다."
+    },
+    {
+      "id": "hansung-gk787s", "name": "한성 GK787S OfficeMaster", "brand": "한성컴퓨터", "matchType": "exact_model",
+      "entities": ["한성-gk787s-officemaster"], "match": "GK787S(?!E)",
+      "switches": [{ "id": "silentred", "name": "체리 저소음 적축", "structure": "silent_linear", "basis": "cited", "find": "(?:Silent|저소음) ?적축" }],
+      "url": "https://prod.danawa.com/info/?pcode=11731784", "urlKind": "danawa_product",
+      "note": "이름이 비슷한 GK787SE는 다른 모델입니다."
+    }
+  ]
+}

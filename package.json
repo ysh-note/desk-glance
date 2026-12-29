@@ -1,0 +1,17 @@
+{
+  "name": "desk-glance",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "옆자리 눈치 타건기: AI가 추천한 키보드 소리가 옆자리에 들릴지 쳐 보고 확인하는 웹앱",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "refresh": "node scripts/refresh.mjs",
+    "og": "node scripts/og.mjs",
+    "build": "node scripts/build.mjs",
+    "check-phone": "node scripts/check-phone.mjs",
+    "test": "node scripts/build.mjs && node --test test/*.test.mjs",
+    "start": "node server.mjs",
+    "demo": "node scripts/record-demo.mjs"
+  }
+}

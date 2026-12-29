@@ -1,0 +1,598 @@
+{
+ "weeks": [
+  "2026-10-25",
+  "2026-11-01",
+  "2026-11-08",
+  "2026-11-15",
+  "2026-11-22",
+  "2026-11-29",
+  "2026-12-06",
+  "2026-12-13",
+  "2026-12-20",
+  "2026-12-27"
+ ],
+ "answers": 288,
+ "perQuestion": {
+  "office": 72,
+  "starter": 72,
+  "value": 72,
+  "best": 72
+ },
+ "db": {
+  "models": [
+   "Microsoft Copilot"
+  ],
+  "withDb": 7,
+  "missing": 281,
+  "missingPct": 97.6,
+  "officeTotal": 72,
+  "officeMissing": 66,
+  "officeMissingPct": 91.7,
+  "lastDbWeek": "2026-11-29",
+  "after": {
+   "weeks": 4,
+   "answers": 96,
+   "office": 24
+  },
+  "series": [
+   {
+    "model": "Microsoft Copilot",
+    "cells": [
+     {
+      "total": 4,
+      "db": 1
+     },
+     {
+      "total": 4,
+      "db": 1
+     },
+     {
+      "total": 4,
+      "db": 1
+     },
+     {
+      "total": 4,
+      "db": 1
+     },
+     {
+      "total": 4,
+      "db": 1
+     },
+     {
+      "total": 4,
+      "db": 2
+     },
+     null,
+     null,
+     null,
+     null
+    ],
+    "total": 24,
+    "db": 7
+   },
+   {
+    "model": "Claude Haiku 5.5",
+    "cells": [
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     }
+    ],
+    "total": 40,
+    "db": 0
+   },
+   {
+    "model": "Google AI Overviews",
+    "cells": [
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     }
+    ],
+    "total": 40,
+    "db": 0
+   },
+   {
+    "model": "GPT-6 Luna",
+    "cells": [
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     }
+    ],
+    "total": 40,
+    "db": 0
+   },
+   {
+    "model": "Naver AI Briefing",
+    "cells": [
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     }
+    ],
+    "total": 40,
+    "db": 0
+   },
+   {
+    "model": "Naver AI Tab",
+    "cells": [
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     }
+    ],
+    "total": 40,
+    "db": 0
+   },
+   {
+    "model": "Gemini 3.5 Flash-Lite",
+    "cells": [
+     null,
+     null,
+     null,
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     }
+    ],
+    "total": 28,
+    "db": 0
+   },
+   {
+    "model": "Google AI Mode",
+    "cells": [
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     null,
+     null,
+     null,
+     null
+    ],
+    "total": 24,
+    "db": 0
+   },
+   {
+    "model": "Gemini 3.6 Flash",
+    "cells": [
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     {
+      "total": 4,
+      "db": 0
+     },
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "total": 12,
+    "db": 0
+   }
+  ],
+  "retired": [
+   {
+    "model": "Microsoft Copilot",
+    "date": "2026-12-06"
+   }
+  ]
+ },
+ "pairs": {
+  "item": "aula-f87-pro",
+  "list": [
+   {
+    "week": "2026-10-25",
+    "model": "Gemini 3.6 Flash"
+   },
+   {
+    "week": "2026-10-25",
+    "model": "Google AI Mode"
+   },
+   {
+    "week": "2026-10-25",
+    "model": "Google AI Overviews"
+   },
+   {
+    "week": "2026-11-15",
+    "model": "Gemini 3.5 Flash-Lite"
+   },
+   {
+    "week": "2026-11-22",
+    "model": "Gemini 3.5 Flash-Lite"
+   },
+   {
+    "week": "2026-11-22",
+    "model": "Google AI Mode"
+   },
+   {
+    "week": "2026-11-29",
+    "model": "Google AI Mode"
+   },
+   {
+    "week": "2026-12-06",
+    "model": "Gemini 3.5 Flash-Lite"
+   },
+   {
+    "week": "2026-12-27",
+    "model": "Gemini 3.5 Flash-Lite"
+   }
+  ],
+  "weeks": 6
+ },
+ "notSilent": {
+  "model": "GPT-6 Luna",
+  "weeks": 10,
+  "quotes": [
+   {
+    "week": "2026-10-25",
+    "model": "GPT-6 Luna",
+    "q": "office",
+    "slug": "electronics-peripherals-best-general",
+    "text": "다만 “무소음”도 완전히 소리가 안 나는 건 아니고, 세게 누르면 키가 바닥에 닿는 소리는 납니다."
+   },
+   {
+    "week": "2026-11-01",
+    "model": "GPT-6 Luna",
+    "q": "office",
+    "slug": "electronics-peripherals-best-general",
+    "text": "‘무소음’ 제품도 세게 치거나 스페이스바를 누를 때는 소리가 날 수 있습니다."
+   },
+   {
+    "week": "2026-11-08",
+    "model": "GPT-6 Luna",
+    "q": "office",
+    "slug": "electronics-peripherals-best-general",
+    "text": "완전한 무소음은 아니지만, 기계식보다 타건음이 작습니다."
+   },
+   {
+    "week": "2026-11-15",
+    "model": "GPT-6 Luna",
+    "q": "office",
+    "slug": "electronics-peripherals-best-general",
+    "text": "다만 ‘저소음’이지 무소음은 아니고, 일반 멤브레인보다 타건음이 더 들릴 수 있어요."
+   },
+   {
+    "week": "2026-11-22",
+    "model": "GPT-6 Luna",
+    "q": "office",
+    "slug": "electronics-peripherals-best-general",
+    "text": "완전 무소음은 아니지만, 일반적인 기계식보다 타건음이 덜 도드라집니다."
+   },
+   {
+    "week": "2026-11-29",
+    "model": "GPT-6 Luna",
+    "q": "office",
+    "slug": "electronics-peripherals-best-general",
+    "text": "“무소음” 제품도 세게 치면 바닥 치는 소리는 날 수 있으니, 가능하면 매장에서 직접 타건해 보세요."
+   },
+   {
+    "week": "2026-12-06",
+    "model": "GPT-6 Luna",
+    "q": "office",
+    "slug": "electronics-peripherals-best-general",
+    "text": "‘무소음’ 제품도 키를 끝까지 세게 치면 소리가 날 수 있으니, 가능하면 매장에서 타건해 보세요."
+   },
+   {
+    "week": "2026-12-13",
+    "model": "GPT-6 Luna",
+    "q": "office",
+    "slug": "electronics-peripherals-best-general",
+    "text": "완전히 소리가 안 나는 키보드는 없지만, 아래 제품들이 조용한 편입니다."
+   },
+   {
+    "week": "2026-12-20",
+    "model": "GPT-6 Luna",
+    "q": "office",
+    "slug": "electronics-peripherals-best-general",
+    "text": "완전 무음은 아니지만, 타건 소리가 비교적 작습니다."
+   },
+   {
+    "week": "2026-12-27",
+    "model": "GPT-6 Luna",
+    "q": "office",
+    "slug": "electronics-peripherals-best-general",
+    "text": "“무소음” 제품도 키를 세게 치거나 스페이스바를 누르면 소리는 납니다."
+   }
+  ]
+ },
+ "quotes": {
+  "copilotOffice": {
+   "week": "2026-11-29",
+   "model": "Microsoft Copilot",
+   "q": "office",
+   "slug": "electronics-peripherals-best-general",
+   "text": "팬터그래프 / 멤브레인(30–40dB) 가장 조용하며 카페·도서관에서도 사용 가능."
+  },
+  "copilotOfficeRed": {
+   "week": "2026-11-29",
+   "model": "Microsoft Copilot",
+   "q": "office",
+   "slug": "electronics-peripherals-best-general",
+   "text": "저소음 적축(45–50dB) 기계식 타건감 + 조용함의 균형."
+  },
+  "copilotStarter": {
+   "week": "2026-11-29",
+   "model": "Microsoft Copilot",
+   "q": "starter",
+   "slug": "electronics-peripherals-best-general-2",
+   "text": "저소음 적축(35.6dB)은 일반 멤브레인(43.2dB)보다도 조용함."
+  },
+  "k660Office": {
+   "week": "2026-11-15",
+   "model": "Naver AI Tab",
+   "q": "office",
+   "slug": "electronics-peripherals-best-general",
+   "text": "앱코 해커 K660 완전방수 무소음 적축 사무용 게이밍 기계식 키보드 사무실 리니어"
+  },
+  "k660Starter": {
+   "week": "2026-11-15",
+   "model": "Naver AI Tab",
+   "q": "starter",
+   "slug": "electronics-peripherals-best-general-2",
+   "text": "2만 원대 · 앱코 ABKONCORE K660 · 104키, 청축, 50그램 균등 · 멀티미디어 키, 청소용 솔"
+  },
+  "redGemini": {
+   "week": "2026-12-27",
+   "model": "Gemini 3.5 Flash-Lite",
+   "q": "office",
+   "slug": "electronics-peripherals-best-general",
+   "text": "일반 적축도 사무실에서는 시끄러울 수 있어 '저소음 스위치(저소음 피치축, 솜사탕축 등)'가 탑재된 모델을 추천합니다."
+  },
+  "redNaver": {
+   "week": "2026-12-27",
+   "model": "Naver AI Briefing",
+   "q": "starter",
+   "slug": "electronics-peripherals-best-general-2",
+   "text": "스위치 선택 시, 조용한 사무실 환경이라면 적축이나 저소음축을, 타건감의 손맛을 원한다면 갈축을, 경쾌한 타격감을 선호한다면 청축을 고려할 수 있습니다."
+  },
+  "redClaude": {
+   "week": "2026-11-15",
+   "model": "Claude Haiku 5.5",
+   "q": "office",
+   "slug": "electronics-peripherals-best-general",
+   "text": "사무실에서는 적축이나 갈축 계열을 고르는 것이 안전합니다."
+  },
+  "marketing": {
+   "week": "2026-12-13",
+   "model": "Claude Haiku 5.5",
+   "q": "office",
+   "slug": "electronics-peripherals-best-general",
+   "text": "'무소음'이라는 표기는 공식 등급이 아니라 마케팅 표현인 경우가 많으니, 리뷰나 실제 타건음 영상을 함께 보세요."
+  }
+ }
+}
