@@ -12,7 +12,7 @@ const DIST = path.join(ROOT, 'dist');
 export function siteUrl(env = process.env) {
   if (env.SITE_URL) return env.SITE_URL.replace(/\/$/, '');
   if (env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`;
-  return 'https://desk-glance.vercel.app';
+  return 'https://desk-glance-nine.vercel.app';
 }
 
 export async function context() {

@@ -1,6 +1,8 @@
 # 옆자리 눈치 타건기
 
 **AI가 권한 그 키보드, 사무실 옆자리가 고개를 돌릴까?**
+배포: https://desk-glance-nine.vercel.app/ · 시연 영상: https://www.youtube.com/watch?v=XM_2PN0gQiM · 저장소: https://github.com/ysh-note/desk-glance
+
 조용한 사무실에서 쓸 키보드를 결제하기 직전, AI가 추천한 모델과 스위치 옵션을 쳐 보고 옆자리(1.2m)와 팀장님(2.5m)에게 들리는지 확인하는 웹앱입니다. 외부 패키지 없이 Node.js 22 이상에서 돕니다.
 
 ```sh

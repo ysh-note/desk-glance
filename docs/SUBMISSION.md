@@ -30,7 +30,7 @@ https://www.genrank.com/ko-kr/q/electronics-peripherals-best-general
 · 미반영: “새 측정이 아직 반영되지 않았습니다. 앞선 주의 결과로 판정합니다.”
 
 [실행·갱신] npm run build → npm start, npm test(70개 통과), GENRANK_API_KEY=... npm run refresh, 주간 PR(.github/workflows/weekly-refresh.yml)
-API v2: /runs, /models, /questions/{slug}/results · https://desk-glance.vercel.app
+API v2: /runs, /models, /questions/{slug}/results · https://desk-glance-nine.vercel.app
 
 ## 쓴 도구
 
