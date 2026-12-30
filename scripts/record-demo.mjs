@@ -9,7 +9,7 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
-import { VOICE, strikeGain } from '../lib/acoustics.mjs';
+import { CROWD_GAIN, HUSH, VOICE, crowdTaps, seatGain, strikeGain } from '../lib/acoustics.mjs';
 import { start } from '../server.mjs';
 import { launch, sleep } from './cdp.mjs';
 
@@ -22,7 +22,8 @@ export const SCENES = [
   { id: 'open', seconds: 5, text: 'AI가 권한 키보드, 사무실에서 쳐도 될까요? 결제 전에 쳐 봅니다.' },
   { id: 'play', seconds: 6, text: '독거미 F87 프로. 기본 회목축은 옆자리 동료에게 들립니다.', act: (p) => p.click('#play') },
   { id: 'peach', seconds: 7.5, text: '저소음 피치축과 로지텍 MK295는 모두 모니터만 봅니다.', act: async (p) => { await p.click('[data-sw="peach"]'); await sleep(3600); await p.click('#to-mk295'); } },
-  { id: 'k660', seconds: 7, text: '앱코 K660은 같은 이름으로 청축과 무소음 적축이 함께 추천됐습니다.', act: (p) => p.click('#to-k660') },
+  // 0명 → 2명 → 0명 연출(4초)이 끝나면 11-15 두 원문으로 내려간다.
+  { id: 'k660', seconds: 8, text: '다들 타자를 멈추자 나만 들켰습니다. 같은 K660도 무소음 적축이면 다시 조용합니다.', act: async (p) => { await p.click('#to-k660'); await sleep(HUSH.reduce((s, x) => s + x.ms, 0) + 700); await scroll(p, '#k660-notes'); } },
   { id: 'verdict', seconds: 7, text: '판정표에는 자리별 소리 크기와 AI 원문 근거가 남습니다.', act: (p) => scroll(p, '#verdict') },
   { id: 'memo', seconds: 5.5, text: '주문 전 확인할 옵션은 쪽지로 복사하거나 인쇄합니다.', act: (p) => scroll(p, '#memo') },
   { id: 'facts', seconds: 7, text: '답변 288편 중 데시벨을 적은 건 7편, AI 한 곳뿐입니다.', act: (p) => scroll(p, '#facts') },
@@ -77,14 +78,25 @@ export function wav(samples) {
   return b;
 }
 
-// taps: [{ at: 영상 시작부터의 초, structure }]를 영상 길이의 소리 한 줄로 놓는다.
+// 「다들 멈추자 나만 들켰다」 구간의 타건을 브라우저와 같은 옆자리 시점 연출 음량으로 바꾸고,
+// 첫 단계가 시작된 때부터 동료들의 다중 타건음을 깐다. 동료 소리는 정적이 시작되기 전에 끊긴다.
+export function hushTaps(taps) {
+  const start = taps.find((t) => t.scene === 'crowd');
+  return [
+    ...taps.map((t) => (t.scene ? { ...t, gain: seatGain(t.structure) } : t)),
+    ...(start ? crowdTaps().map((c) => ({ at: start.at + c.at / 1000, structure: c.structure, gain: CROWD_GAIN })) : []),
+  ];
+}
+
+// taps: [{ at: 영상 시작부터의 초, structure, gain }]를 영상 길이의 소리 한 줄로 놓는다. gain이 없으면 평소 타건 음량이다.
 export function tapTrack(taps, seconds) {
   const track = new Float32Array(Math.ceil(seconds * RATE));
   const sound = new Map();
-  for (const { at, structure } of taps) {
+  for (const { at, structure, gain } of taps) {
     if (!sound.has(structure)) sound.set(structure, strikeSamples(structure));
     const from = Math.round(at * RATE);
-    if (from >= 0) sound.get(structure).forEach((x, i) => { if (from + i < track.length) track[from + i] += x; });
+    const scale = gain === undefined ? 1 : gain / strikeGain(structure);
+    if (from >= 0) sound.get(structure).forEach((x, i) => { if (from + i < track.length) track[from + i] += x * scale; });
   }
   return track;
 }
@@ -171,14 +183,14 @@ async function main() {
       document.body.append(caption);
       return (await document.fonts.load('700 24px DemoCaption', '눈치')).length;
     }, await captionCss());
-    // 한 글자가 찍힐 때마다 시각과 그때 고른 축의 구조를 적어 둔다.
+    // 한 글자가 찍힐 때마다 시각, 그때 고른 축의 구조, 연출 단계를 적어 둔다.
     await page.evaluate(() => {
       const { items } = JSON.parse(document.getElementById('catalog').textContent);
       window.demoTaps = [];
       new MutationObserver(() => {
         const item = items.find((i) => i.name === document.getElementById('model-name').textContent);
         const sw = document.querySelector('#switches [aria-pressed="true"]').dataset.sw;
-        window.demoTaps.push({ at: Date.now() / 1000, structure: item.switches.find((s) => s.id === sw).structure });
+        window.demoTaps.push({ at: Date.now() / 1000, structure: item.switches.find((s) => s.id === sw).structure, scene: document.getElementById('stage').dataset.scene });
       }).observe(document.getElementById('typed'), { childList: true });
       return true;
     });
@@ -208,7 +220,7 @@ async function main() {
   await writeFile(path.join(OUT, 'frames.txt'), `${list.join('\n')}\nfile '${path.basename(frames.at(-1).file)}'\n`);
   if (!taps.length) throw new Error('녹화 중 타건 기록이 없습니다');
   for (const s of new Set(taps.map((t) => t.structure))) await writeFile(path.join(OUT, `key-${s}.wav`), wav(strikeSamples(s)));
-  await writeFile(path.join(OUT, 'keys.wav'), wav(tapTrack(taps.map((t) => ({ ...t, at: t.at - frames[0].at })), total)));
+  await writeFile(path.join(OUT, 'keys.wav'), wav(tapTrack(hushTaps(taps.map((t) => ({ ...t, at: t.at - frames[0].at }))), total)));
   const target = path.join(OUT, 'desk-glance-demo.mp4');
   await run('ffmpeg', ['-y', '-f', 'concat', '-safe', '0', '-i', 'frames.txt', ...speech.flatMap((f) => ['-i', f]), '-i', 'keys.wav', '-filter_complex', audioFilter(lengths),
     '-map', '0:v', '-map', '[a]', '-vf', 'fps=30,scale=1280:720', '-t', total.toFixed(2), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-c:a', 'aac', '-movflags', '+faststart', target], { cwd: OUT, maxBuffer: 1 << 26 });

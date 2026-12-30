@@ -90,6 +90,10 @@ footer { margin-top: var(--s7); padding-top: var(--s4); padding-bottom: var(--s6
 .typed { min-height: 34px; padding: 0 var(--s2); border-bottom: 1px solid var(--line); font-size: 20px; font-weight: 700; }
 .quick { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
 .quick button { font-size: 14px; font-weight: 700; line-height: 1.35; }
+.card.k660 { padding: var(--s3) var(--s4); font-size: 14px; }
+.k660 h3 { font-size: 14px; }
+.sides { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
+.sides > div { min-width: 0; display: grid; gap: var(--s2); align-content: start; }
 
 /* 자리 평면도 */
 #plan text { font: 400 14px var(--font); fill: var(--muted); text-anchor: middle; }
@@ -173,6 +177,11 @@ tbody th { font-weight: 700; }
 .models { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2) var(--s4); }
 .models li { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-flow: column; grid-auto-columns: auto; align-items: center; gap: var(--s1); }
 .models li > a, .picks li > a, .drop { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--s2); font-size: 14px; white-space: nowrap; }
+.week { font-size: 14px; line-height: 1.5; }
+.models .week { grid-column: 1 / -1; grid-row: 2; }
+#saved-list { display: grid; gap: var(--s2); }
+.qs li { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--s3); }
+.qs a { display: inline-flex; align-items: center; min-height: var(--tap); }
 .models .pick { border-color: var(--line); height: 100%; }
 label { font-weight: 700; margin-bottom: calc(-1 * var(--s3)); }
 input[type="search"] { width: 100%; max-width: 420px; min-height: 48px; padding: 0 var(--s3); background: var(--card); border: 1px solid var(--ink); border-radius: var(--radius); font-size: 16px; }

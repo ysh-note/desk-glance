@@ -4,7 +4,8 @@ const KEY = 'desk-glance:saved';
 export function readSaved() {
   try {
     const list = JSON.parse(localStorage.getItem(KEY) ?? '[]');
-    return Array.isArray(list) ? list.filter((x) => x && typeof x.kb === 'string' && typeof x.sw === 'string') : [];
+    // 제품 번호를 kb로 적던 때 저장한 후보도 그대로 읽는다.
+    return Array.isArray(list) ? list.map((x) => x && { ...x, id: x.id ?? x.kb }).filter((x) => x && typeof x.id === 'string' && typeof x.sw === 'string') : [];
   } catch {
     return [];
   }

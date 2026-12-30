@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { STRUCTURES, atDistance, clampRoom, judge, levelOf, quietPicks, reachMeters, roomFromRms } from '../lib/acoustics.mjs';
+import { HUSH, STRUCTURES, atDistance, clampRoom, crowdTaps, fmtDb, judge, levelOf, quietPicks, reachMeters, roomFromRms, seatGain } from '../lib/acoustics.mjs';
 
 const near = (a, b, d = 0.05) => assert.ok(Math.abs(a - b) <= d, `${a} ≉ ${b}`);
 
@@ -26,6 +26,20 @@ test('45dB 사무실: 회목축은 옆자리만, 청축은 팀장님까지, 저�
   assert.deepEqual(by('mech_clicky').seats.map((s) => s.level), [0, 3, 1]);
   assert.match(by('mech_clicky').headline, /쳐다봅니다, 팀장님께도 들립니다/);
   for (const s of ['silent_membrane', 'scissor', 'plunger_silent', 'silent_linear']) assert.equal(by(s).headline, '평온 · 눈치 0');
+});
+
+test('다들 멈추자 나만 들켰다: 문구의 0명→2명→0명이 계산과 같고, 음량 비율은 옆자리 계산값 차이 그대로다', () => {
+  const structure = { clicky: 'mech_clicky', silentred: 'silent_linear' };
+  const steps = HUSH.map((s) => ({ ...s, j: judge(STRUCTURES[structure[s.sw]].db, s.room) }));
+  assert.deepEqual(steps.map((s) => s.j.noticed), [0, 2, 0]);
+  assert.deepEqual(steps.map((s) => fmtDb(s.j.seats[1].db)), ['54.0dB', '54.0dB', '32.0dB']);
+  assert.deepEqual(steps.map((s) => s.j.seats[1].over.toFixed(1)), ['-1.0', '9.0', '-13.0']);
+  for (const s of steps) assert.ok(s.caption.includes(`${s.room}dB`) && s.caption.includes(`${s.j.noticed}명)`), s.caption);
+  near(20 * Math.log10(seatGain('mech_clicky') / seatGain('silent_linear')), 22, 1e-9);
+  // 동료들은 정적이 시작되기 전에 여음(약 0.1초)까지 끝난다.
+  const taps = crowdTaps();
+  assert.ok(taps.length >= 25 && taps.every((t) => t.at >= 0 && t.at + 100 <= HUSH[0].ms));
+  assert.ok(new Set(taps.map((t) => t.structure)).size >= 3);
 });
 
 test('배경소음 값은 25~75dB만 받고 나머지는 45dB로 돌린다', () => {

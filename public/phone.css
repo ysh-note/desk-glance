@@ -28,6 +28,14 @@
   .picks, .models, .cards, .answers { grid-template-columns: minmax(0, 1fr); }
   .actions { display: grid; grid-template-columns: 1fr 1fr; }
   .actions button { padding: var(--s2); }
+  .qs li { column-gap: var(--s2); font-size: 14px; }
+}
+
+/* 상태 배너가 떠도 첫 화면의 버튼과 판정 문장이 밀리지 않게 배너를 줄이고, 배너가 있는 동안 소개 문장을 접는다 */
+@media (max-width: 767px) {
+  #status-banner { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); margin-bottom: var(--s1); padding: 2px var(--s2); font-size: 13px; line-height: 1.35; }
+  #status-retry { flex: none; padding: 0 var(--s3); }
+  #status-banner:not([hidden]) ~ main .lead { display: none; }
 }
 
 /* 세로가 짧은 휴대폰: 마이크 버튼과 12-27 조언 줄을 버튼 아래로 내려 얼굴·판정 문장·버튼을 한 화면에 담는다 */
@@ -37,6 +45,8 @@
   .lead { grid-area: lead; margin-top: 0; }
   .fact { grid-area: fact; margin-top: 0; }
   .stage { grid-template-areas: "title" "lead" "room" "plan" "tester" "mic" "fact" "after"; }
+  #status-banner { margin-bottom: 2px; padding-top: 0; padding-bottom: 0; font-size: 12px; line-height: 1.3; }
+  #status-banner:not([hidden]) ~ main .stage { padding-top: 0; }
 }
 
 /* 더 짧으면 버튼 영역을 화면에 붙이지 않는다. 붙이면 평면도 아래 판정 문장과 마이크 안내를 덮는다 */
@@ -67,3 +77,5 @@
   .opt { font-size: 13px; }
   .quick { grid-template-columns: 1fr; }
 }
+
+@media (max-width: 479px) { .sides { grid-template-columns: 1fr; } }

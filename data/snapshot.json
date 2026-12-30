@@ -12,6 +12,66 @@
   "2026-12-20",
   "2026-12-27"
  ],
+ "officeWeeks": [
+  {
+   "week": "2026-12-20",
+   "models": [
+    {
+     "id": "anthropic/claude-haiku-5.5",
+     "name": "Claude Haiku 5.5"
+    },
+    {
+     "id": "google/gemini-3.5-flash-lite",
+     "name": "Gemini 3.5 Flash-Lite"
+    },
+    {
+     "id": "serpapi/google-ai-overview",
+     "name": "Google AI Overviews"
+    },
+    {
+     "id": "openai/gpt-6-luna",
+     "name": "GPT-6 Luna"
+    },
+    {
+     "id": "serpapi/naver-ai-overview",
+     "name": "Naver AI Briefing"
+    },
+    {
+     "id": "serpapi/naver-ai-mode",
+     "name": "Naver AI Tab"
+    }
+   ]
+  },
+  {
+   "week": "2026-12-27",
+   "models": [
+    {
+     "id": "anthropic/claude-haiku-5.5",
+     "name": "Claude Haiku 5.5"
+    },
+    {
+     "id": "google/gemini-3.5-flash-lite",
+     "name": "Gemini 3.5 Flash-Lite"
+    },
+    {
+     "id": "serpapi/google-ai-overview",
+     "name": "Google AI Overviews"
+    },
+    {
+     "id": "openai/gpt-6-luna",
+     "name": "GPT-6 Luna"
+    },
+    {
+     "id": "serpapi/naver-ai-overview",
+     "name": "Naver AI Briefing"
+    },
+    {
+     "id": "serpapi/naver-ai-mode",
+     "name": "Naver AI Tab"
+    }
+   ]
+  }
+ ],
  "products": [
   {
    "id": "aula-f87-pro",
@@ -34,6 +94,25 @@
     6,
     1,
     7
+   ],
+   "weeklyOffice": [
+    {
+     "week": "2026-12-20",
+     "models": []
+    },
+    {
+     "week": "2026-12-27",
+     "models": [
+      {
+       "id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite"
+      },
+      {
+       "id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews"
+      }
+     ]
+    }
    ],
    "latest": [
     {
@@ -121,6 +200,34 @@
     7,
     8
    ],
+   "weeklyOffice": [
+    {
+     "week": "2026-12-20",
+     "models": [
+      {
+       "id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews"
+      },
+      {
+       "id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab"
+      }
+     ]
+    },
+    {
+     "week": "2026-12-27",
+     "models": [
+      {
+       "id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna"
+      },
+      {
+       "id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab"
+      }
+     ]
+    }
+   ],
    "latest": [
     {
      "q": "office",
@@ -195,6 +302,46 @@
     6,
     5,
     9
+   ],
+   "weeklyOffice": [
+    {
+     "week": "2026-12-20",
+     "models": [
+      {
+       "id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5"
+      },
+      {
+       "id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite"
+      },
+      {
+       "id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna"
+      }
+     ]
+    },
+    {
+     "week": "2026-12-27",
+     "models": [
+      {
+       "id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5"
+      },
+      {
+       "id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite"
+      },
+      {
+       "id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews"
+      },
+      {
+       "id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna"
+      }
+     ]
+    }
    ],
    "latest": [
     {
@@ -276,6 +423,21 @@
     2,
     3
    ],
+   "weeklyOffice": [
+    {
+     "week": "2026-12-20",
+     "models": []
+    },
+    {
+     "week": "2026-12-27",
+     "models": [
+      {
+       "id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5"
+      }
+     ]
+    }
+   ],
    "latest": [
     {
      "q": "office",
@@ -342,6 +504,26 @@
     2,
     3
    ],
+   "weeklyOffice": [
+    {
+     "week": "2026-12-20",
+     "models": [
+      {
+       "id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna"
+      }
+     ]
+    },
+    {
+     "week": "2026-12-27",
+     "models": [
+      {
+       "id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews"
+      }
+     ]
+    }
+   ],
    "latest": [
     {
      "q": "office",
@@ -391,6 +573,16 @@
     0,
     1,
     3
+   ],
+   "weeklyOffice": [
+    {
+     "week": "2026-12-20",
+     "models": []
+    },
+    {
+     "week": "2026-12-27",
+     "models": []
+    }
    ],
    "latest": [
     {
@@ -442,6 +634,21 @@
     0,
     1
    ],
+   "weeklyOffice": [
+    {
+     "week": "2026-12-20",
+     "models": []
+    },
+    {
+     "week": "2026-12-27",
+     "models": [
+      {
+       "id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite"
+      }
+     ]
+    }
+   ],
    "latest": [
     {
      "q": "office",
@@ -481,6 +688,16 @@
     2,
     1,
     2
+   ],
+   "weeklyOffice": [
+    {
+     "week": "2026-12-20",
+     "models": []
+    },
+    {
+     "week": "2026-12-27",
+     "models": []
+    }
    ],
    "latest": [
     {
@@ -543,6 +760,16 @@
     1,
     3
    ],
+   "weeklyOffice": [
+    {
+     "week": "2026-12-20",
+     "models": []
+    },
+    {
+     "week": "2026-12-27",
+     "models": []
+    }
+   ],
    "latest": [
     {
      "q": "starter",
@@ -592,6 +819,16 @@
     1,
     2,
     3
+   ],
+   "weeklyOffice": [
+    {
+     "week": "2026-12-20",
+     "models": []
+    },
+    {
+     "week": "2026-12-27",
+     "models": []
+    }
    ],
    "latest": [
     {
@@ -643,6 +880,16 @@
     2,
     1
    ],
+   "weeklyOffice": [
+    {
+     "week": "2026-12-20",
+     "models": []
+    },
+    {
+     "week": "2026-12-27",
+     "models": []
+    }
+   ],
    "latest": [
     {
      "q": "starter",
@@ -690,6 +937,34 @@
     3,
     1,
     3
+   ],
+   "weeklyOffice": [
+    {
+     "week": "2026-12-20",
+     "models": [
+      {
+       "id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5"
+      }
+     ]
+    },
+    {
+     "week": "2026-12-27",
+     "models": [
+      {
+       "id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5"
+      },
+      {
+       "id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews"
+      },
+      {
+       "id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab"
+      }
+     ]
+    }
    ],
    "latest": [
     {
@@ -741,6 +1016,16 @@
     2,
     1
    ],
+   "weeklyOffice": [
+    {
+     "week": "2026-12-20",
+     "models": []
+    },
+    {
+     "week": "2026-12-27",
+     "models": []
+    }
+   ],
    "latest": [
     {
      "q": "starter",
@@ -781,6 +1066,30 @@
     2,
     1
    ],
+   "weeklyOffice": [
+    {
+     "week": "2026-12-20",
+     "models": [
+      {
+       "id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite"
+      },
+      {
+       "id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing"
+      }
+     ]
+    },
+    {
+     "week": "2026-12-27",
+     "models": [
+      {
+       "id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing"
+      }
+     ]
+    }
+   ],
    "latest": [
     {
      "q": "office",
@@ -820,6 +1129,16 @@
     2,
     3,
     2
+   ],
+   "weeklyOffice": [
+    {
+     "week": "2026-12-20",
+     "models": []
+    },
+    {
+     "week": "2026-12-27",
+     "models": []
+    }
    ],
    "latest": [
     {
@@ -865,6 +1184,38 @@
     1,
     3,
     3
+   ],
+   "weeklyOffice": [
+    {
+     "week": "2026-12-20",
+     "models": [
+      {
+       "id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5"
+      },
+      {
+       "id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite"
+      },
+      {
+       "id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing"
+      }
+     ]
+    },
+    {
+     "week": "2026-12-27",
+     "models": [
+      {
+       "id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5"
+      },
+      {
+       "id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing"
+      }
+     ]
+    }
    ],
    "latest": [
     {
@@ -916,6 +1267,34 @@
     2,
     2
    ],
+   "weeklyOffice": [
+    {
+     "week": "2026-12-20",
+     "models": [
+      {
+       "id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5"
+      },
+      {
+       "id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab"
+      }
+     ]
+    },
+    {
+     "week": "2026-12-27",
+     "models": [
+      {
+       "id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5"
+      },
+      {
+       "id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab"
+      }
+     ]
+    }
+   ],
    "latest": [
     {
      "q": "office",
@@ -961,6 +1340,26 @@
     1,
     1
    ],
+   "weeklyOffice": [
+    {
+     "week": "2026-12-20",
+     "models": [
+      {
+       "id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab"
+      }
+     ]
+    },
+    {
+     "week": "2026-12-27",
+     "models": [
+      {
+       "id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite"
+      }
+     ]
+    }
+   ],
    "latest": [
     {
      "q": "office",
@@ -1000,6 +1399,25 @@
     1,
     0,
     2
+   ],
+   "weeklyOffice": [
+    {
+     "week": "2026-12-20",
+     "models": []
+    },
+    {
+     "week": "2026-12-27",
+     "models": [
+      {
+       "id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews"
+      },
+      {
+       "id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab"
+      }
+     ]
+    }
    ],
    "latest": [
     {
@@ -1053,6 +1471,16 @@
     0,
     0,
     0
+   ],
+   "weeklyOffice": [
+    {
+     "week": "2026-12-20",
+     "models": []
+    },
+    {
+     "week": "2026-12-27",
+     "models": []
+    }
    ],
    "latest": [],
    "quotes": {

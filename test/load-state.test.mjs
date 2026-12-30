@@ -72,6 +72,22 @@ test('카탈로그 검증: 질문·배경소음·기본 제품·인용이 하나
   assert.deepEqual((await run(async () => ({ ...good, questions: {} }))).seen, ['loading', 'failed:corrupt']);
 });
 
+test('카탈로그 검증: 주간 대조의 주차 순서·측정 주·모델 id가 어긋나면 손상으로 본다', () => {
+  const [prev, now] = good.officeWeeks;
+  const [first, ...others] = good.items;
+  const item = (weeklyOffice) => ({ items: [{ ...first, weeklyOffice }, ...others] });
+  const bad = {
+    '순서 뒤집힘': { officeWeeks: [now, prev] },
+    '측정 주 불일치': { week: '2027-01-03' },
+    '제품 주차 뒤집힘': item([...first.weeklyOffice].reverse()),
+    '제품 주차 부족': item(first.weeklyOffice.slice(-1)),
+    '모델 id 없음': { officeWeeks: [prev, { ...now, models: ['이름만'] }] },
+  };
+  for (const [name, part] of Object.entries(bad)) assert.ok(!validCatalog({ ...good, ...part }), name);
+  // 한 주뿐인 자료는 손상이 아니다(화면에서 비교 불가로 알린다).
+  assert.ok(validCatalog({ ...good, officeWeeks: [now], items: good.items.map((p) => ({ ...p, weeklyOffice: p.weeklyOffice.slice(-1) })) }));
+});
+
 test('화면에 그리다 실패하면 멈추지 않고 failed로 바꾸며, 다시 시도할 수 있다', async () => {
   const seen = [];
   let broken = true;
@@ -132,6 +148,23 @@ test('Chrome: 실패하면 내장 자료로 보여 주고 다시 시도로 회�
     await page.waitFor(() => document.documentElement.dataset.load === 'failed');
     assert.equal(await page.evaluate(bannerText), MSG.FALLBACK);
     assert.ok(!(await page.evaluate(() => document.getElementById('play').disabled)));
+    await page.click('#status-retry');
+    await page.waitFor(() => document.documentElement.dataset.load === 'ready');
+    assert.equal(await page.evaluate(bannerText), idle);
+  });
+});
+
+test('Chrome: 제품이 0개인 응답이면 EMPTY_DATA를 알리고 내장 자료로 계속 치며, 다시 시도로 회복한다', chrome, () => {
+  let calls = 0;
+  return open((req, res) => {
+    if (!isCatalog(req) || (calls += 1) > 1) return false;
+    res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ ...good, items: [] }));
+    return true;
+  }, async (page) => {
+    await page.waitFor(() => document.documentElement.dataset.load === 'empty');
+    assert.equal(await page.evaluate(bannerText), MSG.EMPTY_DATA);
+    await page.click('#play');
+    await page.waitFor(() => document.getElementById('peer').dataset.level === '1');
     await page.click('#status-retry');
     await page.waitFor(() => document.documentElement.dataset.load === 'ready');
     assert.equal(await page.evaluate(bannerText), idle);

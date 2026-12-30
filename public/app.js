@@ -1,5 +1,5 @@
-import { LEVELS, MIC_CAVEAT, VOICE, atDistance, clampRoom, fmtDb, fmtReach, judge, roomFromRms, strikeGain } from './lib/acoustics.mjs';
-import { ASSUMED, NOT_EXACT, UNCALIBRATED, dbOf, esc, memoHtml, memoLines, modelListHtml, pick, quietHtml, quoted, searchItems, sourceLine, switchButtons, verdictHtml } from './lib/view.mjs';
+import { CROWD_GAIN, HUSH, HUSH_KB, LEVELS, MIC_CAVEAT, VOICE, clampRoom, crowdTaps, fmtDb, fmtReach, judge, roomFromRms, seatGain, strikeGain } from './lib/acoustics.mjs';
+import { ASSUMED, NOT_EXACT, dbOf, memoHtml, memoLines, modelListHtml, pick, quietHtml, quoted, savedHtml, searchItems, sourceLine, switchButtons, verdictHtml } from './lib/view.mjs';
 import { bannerFor, createLoader, isStale, readEmbedded } from './load-state.js';
 import { MSG, micDone } from './messages.js';
 import { readSaved, writeSaved } from './badge.js';
@@ -54,11 +54,10 @@ function burst(at, freq, dur, level, q) {
   src.stop(at + dur + 0.01);
 }
 
-function strike(structure) {
+function strike(structure, level = strikeGain(structure)) {
   if (!audio) return;
   const v = VOICE[structure];
   const vary = 0.94 + Math.random() * 0.12;
-  const level = strikeGain(structure);
   const t = audio.currentTime + 0.002;
   const osc = audio.createOscillator();
   const g = audio.createGain();
@@ -87,10 +86,8 @@ function paintPlan() {
   }
   $('plan').dataset.worst = state.played ? j.worst : 0;
   $('reach').setAttribute('r', state.played ? Math.max(8, Math.min(420, j.reach * PX_PER_M)).toFixed(1) : 0);
-  $('headline').textContent = state.played
-    ? `${j.headline} (들리는 거리 ${fmtReach(j.reach)})`
-    : '아직 조용합니다. 한 줄 쳐 보세요.';
-  return j;
+  if (scene) $('headline').textContent = scene.step.caption;
+  else $('headline').textContent = state.played ? `${j.headline} (들리는 거리 ${fmtReach(j.reach)})` : '아직 조용합니다. 한 줄 쳐 보세요.';
 }
 
 function paint() {
@@ -104,13 +101,23 @@ function paint() {
   $('verdict-card').innerHTML = verdictHtml(catalog, item, sw, state.room, { uncalibrated: uncalibrated() });
   $('memo-card').innerHTML = memoHtml(catalog, item, sw, state.room, { uncalibrated: uncalibrated() });
   $('quiet-list').innerHTML = quietHtml(catalog, item, state.room);
+  // 연출 뒤 배경소음을 따로 바꿨으면 되돌리기 제안은 거둔다.
+  if (!scene && (state.room !== HUSH.at(-1).room || state.mic)) restore = null;
+  paintRestore();
   paintPlan();
+}
+
+function paintRestore() {
+  const button = $('restore-room');
+  button.hidden = !restore;
+  if (restore) button.textContent = `연출은 ${HUSH.at(-1).room}dB 기준입니다 · 원래 배경소음(${restore.room}dB)으로 되돌리기`;
 }
 
 function choose(kb, sw) {
   stopTyping();
   state.kb = kb;
   state.sw = sw;
+  if (kb !== HUSH_KB) $('k660-notes').hidden = true;
   paint();
 }
 
@@ -146,7 +153,7 @@ function ring() {
 
 function tap() {
   const { sw } = current();
-  try { strike(sw.structure); } catch { soundOff(); }
+  try { strike(sw.structure, scene ? seatGain(sw.structure) : undefined); } catch { soundOff(); }
   state.played = true;
   paintPlan();
   ring();
@@ -156,18 +163,64 @@ function tap() {
   setTimeout(() => cap.classList.remove('down'), 70);
 }
 
-function typeLine(delay = 0) {
-  LINE.forEach((text, i) => later(() => {
-    $('typed').textContent = text;
-    tap();
-  }, delay + i * 95 + (i % 3) * 14));
-  return delay + LINE.length * 95 + 60;
-}
-
 function play() {
   unlockAudio();
   stopTyping();
-  typeLine();
+  LINE.forEach((text, i) => later(() => {
+    $('typed').textContent = text;
+    tap();
+  }, i * 95 + (i % 3) * 14));
+}
+
+/* ---------- 다들 멈추자 나만 들켰다 (0명 → 2명 → 0명) ---------- */
+let scene = null; // { before: 시작 전 상태, step: 지금 단계 }
+let restore = null; // 연출이 덮어쓴 { room, mic }
+
+function playHush() {
+  unlockAudio();
+  stopTyping();
+  scene = { before: { ...state } };
+  $('k660-notes').hidden = true;
+  const enter = (step) => {
+    scene.step = step;
+    Object.assign(state, { kb: HUSH_KB, sw: step.sw, room: step.room, mic: false, played: true });
+    $('stage').dataset.scene = step.id;
+    paint();
+  };
+  let from = 0;
+  let n = 0;
+  for (const step of HUSH) {
+    if (from) later(() => enter(step), from); else enter(step);
+    for (let at = 0; at < step.ms; at += 100, n += 1) {
+      // 마지막 글자가 문장 끝과 맞도록 세 번째 단계는 문장 중간부터 친다.
+      const text = LINE[(step.id === 'swap' ? at / 100 + LINE.length - step.ms / 100 : n) % LINE.length];
+      later(() => { $('typed').textContent = text; tap(); }, from + at + (n % 3) * 14);
+    }
+    from += step.ms;
+  }
+  for (const { at, structure } of crowdTaps()) later(() => { try { strike(structure, CROWD_GAIN); } catch { soundOff(); } }, at);
+  later(() => {
+    const { room, mic } = scene.before;
+    if (room !== HUSH.at(-1).room || mic) restore = { room, mic };
+    scene = null;
+    delete $('stage').dataset.scene;
+    $('k660-notes').hidden = false;
+    paintRestore();
+    $('k660-notes').scrollIntoView({ block: 'nearest', behavior: still.matches ? 'auto' : 'smooth' });
+  }, from);
+  document.querySelector('.plan').scrollIntoView({ block: 'nearest', behavior: still.matches ? 'auto' : 'smooth' });
+}
+
+// 연출 도중 다른 조작을 하면 소리와 단계를 멈추고 시작 전 상태로 되돌린다.
+function cancelHush({ keepKeyboard = false } = {}) {
+  if (!scene) return;
+  stopTyping();
+  const { before } = scene;
+  scene = null;
+  delete $('stage').dataset.scene;
+  $('typed').textContent = '';
+  Object.assign(state, before, keepKeyboard && { kb: state.kb, sw: state.sw });
+  paint();
 }
 
 let physical = '';
@@ -179,6 +232,7 @@ function onKey(e) {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.closest?.('button, a, summary')) return;
   unlockAudio();
   if (e.key === ' ') e.preventDefault();
+  cancelHush();
   stopTyping();
   if (e.key === 'Backspace') physical = physical.slice(0, -1);
   else if (e.key.length === 1) physical = (physical + e.key).slice(-18);
@@ -210,6 +264,7 @@ async function measureRoom() {
     source.disconnect();
     const db = roomFromRms(list);
     if (db === null) return micFailed();
+    cancelHush();
     state.room = db;
     state.mic = true;
     paint();
@@ -224,6 +279,7 @@ async function measureRoom() {
 }
 
 function micNote(text) {
+  cancelHush();
   $('headline').textContent = text;
 }
 function micFailed() {
@@ -344,9 +400,13 @@ export function icsText(nextWeek, url) {
 
 function saveItem() {
   const list = readSaved();
-  if (list.some((x) => x.kb === state.kb && x.sw === state.sw && x.room === state.room && Boolean(x.mic) === state.mic)) return toast(MSG.ALREADY_SAVED);
+  if (list.some((x) => x.id === state.kb && x.sw === state.sw && x.room === state.room && Boolean(x.mic) === state.mic)) return toast(MSG.ALREADY_SAVED);
+  // 저장한 주에 사무실용으로 추천한 AI를 함께 적어 두고, 다음 측정 뒤에 견준다.
+  const { week, models } = current().item.weeklyOffice.at(-1);
+  // 그때 측정한 모델도 적어 두어, 나중에 처음 합류한 모델을 새 추천과 가른다.
+  const savedMeasured = catalog.officeWeeks.at(-1).models.map((m) => m.id);
   try {
-    writeSaved([...list, { kb: state.kb, sw: state.sw, room: state.room, ...(state.mic && { mic: true }) }]);
+    writeSaved([...list, { id: state.kb, sw: state.sw, room: state.room, mic: state.mic, savedWeek: week, savedModels: models, savedMeasured }]);
     toast(MSG.SAVED);
     paintSaved();
   } catch {
@@ -356,16 +416,7 @@ function saveItem() {
 }
 
 function paintSaved() {
-  const list = readSaved();
-  if (!catalog || !list.length) {
-    $('saved-list').innerHTML = '<p>저장한 후보가 없습니다. 판정표 아래 ‘내 후보에 저장’을 누르면 여기에 모입니다.</p>';
-    return;
-  }
-  $('saved-list').innerHTML = `<ul class="models">${list.map((x, i) => {
-    const { item, sw } = pick(catalog, x.kb, x.sw);
-    const room = clampRoom(x.room);
-    return `<li><button type="button" class="pick" data-kb="${esc(item.id)}" data-sw="${esc(sw.id)}" data-at="${room}"${x.mic ? ' data-mic' : ''}><b>${esc(item.name)}</b><span>${esc(sw.name)} · ${room}dB${x.mic || offPreset(room) ? ` ${UNCALIBRATED}` : ''} · 옆자리 ${fmtDb(atDistance(dbOf(sw), 1.2))}</span></button><button type="button" class="drop" data-drop="${i}" aria-label="${esc(item.name)} 후보 지우기">지우기</button></li>`;
-  }).join('')}</ul>`;
+  if (catalog) $('saved-list').innerHTML = savedHtml(catalog, readSaved());
 }
 
 /* ---------- 자료 상태 ---------- */
@@ -432,16 +483,20 @@ $('switches').addEventListener('click', (e) => {
   play();
 });
 for (const b of document.querySelectorAll('[data-room]')) {
-  b.addEventListener('click', () => { state.room = Number(b.dataset.room); state.mic = false; paint(); });
+  b.addEventListener('click', () => { restore = null; state.room = Number(b.dataset.room); state.mic = false; paint(); });
 }
-$('to-mk295').addEventListener('click', () => { choose('logitech-mk295', 'silent'); play(); });
-$('to-k660').addEventListener('click', () => {
-  unlockAudio();
-  choose('abko-k660', 'clicky');
-  const end = typeLine();
-  later(() => { state.sw = 'silentred'; paint(); }, end + 900);
-  typeLine(end + 1000);
+$('restore-room').addEventListener('click', () => {
+  Object.assign(state, restore);
+  restore = null;
+  paint();
 });
+$('to-mk295').addEventListener('click', () => { choose('logitech-mk295', 'silent'); play(); });
+$('to-k660').addEventListener('click', playHush);
+// 버튼마다 따로 처리하지 않도록, 각 버튼의 동작보다 먼저 연출을 멈춘다. 축 버튼은 보이는 K660의 축을 고른 것으로 본다.
+document.addEventListener('click', (e) => {
+  const b = scene && e.target.closest?.('button');
+  if (b) cancelHush({ keepKeyboard: Boolean(b.closest('#switches')) });
+}, true);
 document.addEventListener('click', (e) => {
   const drop = e.target.closest('[data-drop]');
   if (drop) {

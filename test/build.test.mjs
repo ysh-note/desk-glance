@@ -6,10 +6,10 @@ import { fileURLToPath } from 'node:url';
 import { QUIET_STRUCTURES, ROOMS } from '../lib/acoustics.mjs';
 import { entityUrl } from '../lib/evidence.mjs';
 import { dbCopy, home, mk295Copy, notSilentCopy } from '../lib/render.mjs';
-import { esc, memoHtml, memoLines, verdictHtml } from '../lib/view.mjs';
+import { esc, memoHtml, memoLines, officeDiff, officeDiffText, savedHtml, verdictHtml } from '../lib/view.mjs';
 import { MSG } from '../public/messages.js';
 import { context } from '../scripts/build.mjs';
-import { MAX_SECONDS, SCENES, audioFilter, strikeSamples, tapTrack, wav } from '../scripts/record-demo.mjs';
+import { MAX_SECONDS, SCENES, audioFilter, hushTaps, strikeSamples, tapTrack, wav } from '../scripts/record-demo.mjs';
 import { fixedOnly } from './fixed.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -54,11 +54,81 @@ test('페이지마다 고유한 제목·설명과 필수 메타, 출처, 상태 
     if (!p.endsWith('404.html')) {
       const ld = JSON.parse(get(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/));
       assert.equal(ld['@type'], p === 'dist/index.html' ? 'WebApplication' : 'Article');
-      assert.match(html, /https:\/\/genrank\.com\/ko-kr\/(q|e)\//, p);
+      assert.match(html, /https:\/\/www\.genrank\.com\/ko-kr\/(q|e)\//, p);
     }
   }
   assert.equal(titles.size, pages.length);
   assert.equal(descriptions.size, pages.length);
+});
+
+test('GenRank 링크는 모든 쪽·자료·문서에서 https://www.genrank.com/으로 시작한다', () => {
+  const files = [...pages, 'dist/data/catalog.json', 'README.md', 'docs/SUBMISSION.md', 'docs/official-sources.md'];
+  for (const f of files) {
+    const urls = read(f).match(/https?:\/\/[\w.]*genrank\.com[^\s"')<]*/gi) ?? [];
+    assert.ok(urls.length > 0, f);
+    assert.deepEqual(urls.filter((u) => !u.startsWith('https://www.genrank.com/')), [], f);
+  }
+});
+
+test('홈과 제품 쪽에서 질문 4쪽으로 가는 내부 링크와 GenRank 직링크가 함께 있다', () => {
+  const slugs = json('data/questions.json').map((q) => q.slug);
+  for (const p of pages.filter((f) => f === 'dist/index.html' || f.startsWith('dist/p/'))) {
+    const html = read(p);
+    assert.deepEqual([...html.matchAll(/<a href="\/q\/([^"/]+)\/">/g)].map((m) => m[1]), slugs, p);
+    for (const s of slugs) assert.ok(html.includes(`href="https://www.genrank.com/ko-kr/q/${s}"`), `${p} ${s}`);
+  }
+  for (const doc of [readme, submission]) for (const route of ['q/electronics-peripherals-best-general', 'p/abko-k660']) assert.ok(doc.includes(`https://desk-glance-nine.vercel.app/${route}/`), route);
+});
+
+test('주간 대조: 유지·새로 추천·빠짐·측정 제외를 가르고, 그대로면 유지라고 적는다', async () => {
+  const model = (name) => ({ id: `id-${name}`, name });
+  const week = (w, names) => ({ week: w, models: names.map(model) });
+  const catalog = { officeWeeks: [week('2026-12-20', ['A', 'B', 'C', 'D']), week('2026-12-27', ['A', 'B', 'D'])] };
+  const text = (prev, now, saved) => officeDiffText(officeDiff(catalog, { weeklyOffice: [week('2026-12-20', prev), week('2026-12-27', now)] }, saved));
+  assert.equal(text(['A', 'B', 'C'], ['A', 'D']), '12-20 → 12-27 사무실 추천: 유지 A · 새로 추천 D · 이번 주 빠짐 B · 측정 제외 C');
+  assert.equal(text(['A'], ['A']), '12-20 → 12-27 사무실 추천: 지난주와 같은 AI가 추천 유지 (A)');
+  assert.equal(text([], []), '12-20 → 12-27 사무실 추천: 두 주 모두 추천한 AI 없음');
+  assert.equal(text([], ['A'], { savedWeek: '2026-12-13', savedModels: ['A'] }), '12-13 → 12-27 사무실 추천: 12-13 주와 같은 AI가 추천 유지 (A)');
+  // 이번 주에 저장했으면 바로 앞 주와 견준다.
+  assert.equal(text([], ['A'], { savedWeek: '2026-12-27', savedModels: ['A'] }), '12-20 → 12-27 사무실 추천: 새로 추천 A');
+  for (const { weeklyOffice, id } of (await context()).catalog.items) assert.deepEqual(weeklyOffice.map((w) => w.week), evidence.weeks.slice(-2), id);
+});
+
+test('주간 대조: 이름이 바뀌어도 id로 잇고, 처음 측정한 모델은 새로 측정으로 가른다', () => {
+  const office = (week, ...models) => ({ week, models: models.map(([id, name]) => ({ id, name })) });
+  const catalog = { officeWeeks: [office('2026-12-20', ['a', 'A']), office('2026-12-27', ['a', 'A 2'], ['b', 'B'], ['n', 'N'])] };
+  const item = { weeklyOffice: [catalog.officeWeeks[0], catalog.officeWeeks[1]] };
+  assert.equal(officeDiffText(officeDiff(catalog, item)), '12-20 → 12-27 사무실 추천: 유지 A 2 · 새로 측정 B, N');
+  // 저장할 때 B는 이미 측정 중이었다.
+  const saved = { savedWeek: '2026-12-13', savedModels: [{ id: 'a', name: '옛 이름' }], savedMeasured: ['a', 'b'] };
+  assert.equal(officeDiffText(officeDiff(catalog, item, saved)), '12-13 → 12-27 사무실 추천: 유지 A 2 · 새로 추천 B · 새로 측정 N');
+  // 한 주뿐이면 자기 자신과 견주지 않는다.
+  const single = { weeklyOffice: [catalog.officeWeeks[1]] };
+  assert.equal(officeDiff(catalog, single), null);
+  assert.match(officeDiffText(officeDiff(catalog, single)), /비교할 지난주 자료가 없습니다/);
+});
+
+test('저장 후보: 목록에서 빠진 제품은 다른 제품과 견주지 않고 안내와 삭제만 보여 준다', async () => {
+  const { catalog } = await context();
+  const html = savedHtml(catalog, [{ id: 'gone-kb', sw: 'x', room: 45 }]);
+  assert.match(html, /현재 목록에 없는 제품[\s\S]*data-drop="0"/);
+  assert.doesNotMatch(html, /class="pick"|class="week"|F87/);
+});
+
+test('1단계: 동료 타건음만의 RMS가 청축 단독 이상이고, 합쳐도 잘리지 않는다', () => {
+  const clicky = Array.from({ length: 10 }, (_, n) => ({ at: (n * 100 + (n % 3) * 14) / 1000, structure: 'mech_clicky', scene: 'crowd' }));
+  const all = hushTaps(clicky);
+  const rms = (a) => Math.sqrt(a.reduce((s, x) => s + x * x, 0) / a.length);
+  const crowdRms = rms(tapTrack(all.slice(clicky.length), 1));
+  const clickyRms = rms(tapTrack(all.slice(0, clicky.length), 1));
+  assert.ok(crowdRms >= clickyRms, `${crowdRms} < ${clickyRms}`);
+  assert.ok(tapTrack(all, 1).every((x) => Math.abs(x) < 1));
+});
+
+test('고정 스냅샷: 저장 후보가 없을 때의 예시는 12-20 → 12-27의 실제 변화다', fixedOnly, () => {
+  const saved = read('dist/index.html').split('id="saved-list"')[1].split('</section>')[0];
+  assert.match(saved, /예: 로지텍 MK295, 12-20 → 12-27 사무실 추천: 유지 Naver AI Tab · 새로 추천 GPT-6 Luna · 이번 주 빠짐 Google AI Overviews/);
+  assert.doesNotMatch(pages.map(read).join(''), /급등|급증/);
 });
 
 test('첫 화면과 README의 짧은 인용도 원문 발췌에 그대로 있다', () => {
@@ -115,7 +185,7 @@ test('제품 목록·조용한 대체 추천·10주 표의 모든 줄에 GenRank
   const check = (part, cell, count) => {
     const lines = part.match(cell) ?? [];
     assert.ok(count ? lines.length === count : lines.length > 0);
-    for (const l of lines) assert.match(l, /href="https:\/\/genrank\.com\/ko-kr\/e\/[^"]+"/);
+    for (const l of lines) assert.match(l, /href="https:\/\/www\.genrank\.com\/ko-kr\/e\/[^"]+"/);
     assert.ok(part.includes(source));
   };
   check(block(homeHtml, 'id="model-list"', '</section>'), /<li>[\s\S]*?<\/li>/g, 20);
@@ -200,7 +270,15 @@ test('README: 길이, 앞부분 배치, 실측 표, 문구가 맞는다', () => 
   const table = read('docs/phone-layout.md').split('\n').filter((l) => /^\| \d+×/.test(l));
   assert.equal(table.length, 7);
   for (const row of table) assert.ok(readme.includes(row), row);
-  for (const k of ['SLOW', 'LOAD_FAIL', 'EMPTY_SEARCH', 'NO_MIC', 'STALE_WEEK', 'NO_SOUND']) assert.ok(readme.includes(MSG[k]), k);
+  for (const k of ['SLOW', 'FALLBACK', 'EMPTY_DATA', 'LOAD_FAIL', 'EMPTY_SEARCH', 'NO_MIC', 'STALE_WEEK', 'NO_SOUND']) assert.ok(readme.includes(`\`${k}\``) && readme.includes(MSG[k]), k);
+  for (const k of ['FALLBACK', 'EMPTY_DATA', 'LOAD_FAIL', 'EMPTY_SEARCH', 'NO_MIC', 'STALE_WEEK']) assert.ok(submission.includes(k), k);
+  assert.match(top, /0명→2명→0명/);
+  // 화면 5장마다 서체나 색, 크기를 적은 대체 텍스트가 있다.
+  const shots = [...readme.matchAll(/!\[([^\]]+)\]\(docs\/([\w-]+\.png)\)/g)];
+  assert.deepEqual(shots.map((m) => m[2]), ['w320.png', 'w390.png', 'glance.png', 'w1280.png', 'error-state.png']);
+  for (const [, alt] of shots) assert.match(alt, /Pretendard|#[0-9a-f]{6}|\dpx/);
+  const row390 = table.find((r) => r.startsWith('| 390×844')).match(/\| (\d+px) \/ 844px/)[1];
+  assert.ok(submission.includes(`390×844 버튼 하단 ${row390}`), row390);
   for (const [, file] of readme.matchAll(/\]\((?!https?:)([^)]+)\)/g)) assert.ok(existsSync(path.join(ROOT, file)), file);
 });
 
@@ -231,6 +309,21 @@ test('시연 장면은 45~55초이고, 타건음은 구조마다 다른 WAV로 �
   assert.equal(peak(track.slice(0, 44100)), 0);
   assert.ok(peak(track.slice(44100, 48000)) > 0.1);
   assert.match(audioFilter([6, 7]), /\[2:a\].*adelay=6000:all=1.*\[3:a\]volume=[\d.]+\[keys\];\[a0\]\[a1\]\[keys\]amix=inputs=3/);
+});
+
+test('시연 음성: 동료 타건음이 1초 뒤 끊기고, 청축만 남았다가 무소음 적축으로 잦아든다', () => {
+  const taps = [];
+  for (let i = 0; i < 40; i += 1) taps.push({ at: 1 + i / 10, structure: i < 26 ? 'mech_clicky' : 'silent_linear', scene: i < 10 ? 'crowd' : i < 26 ? 'hush' : 'swap' });
+  const all = hushTaps(taps);
+  const crowd = all.slice(taps.length);
+  assert.ok(crowd.length >= 25 && crowd.every((t) => t.at >= 1 && t.at <= 1.9));
+  const track = tapTrack(all, 6);
+  const power = (from, to) => Math.sqrt(track.slice(from * 44100, to * 44100).reduce((s, x) => s + x * x, 0) / ((to - from) * 44100));
+  const [busy, alone, quiet] = [power(1, 2), power(2, 3.6), power(3.6, 5)];
+  assert.ok(busy > alone && alone > quiet * 5 && quiet > 0, [busy, alone, quiet].join());
+  // 연출이 아닌 타건은 평소 음량 그대로다.
+  assert.deepEqual(hushTaps([{ at: 0, structure: 'mech_linear' }]), [{ at: 0, structure: 'mech_linear' }]);
+  assert.ok(SCENES.find((s) => s.id === 'k660').seconds >= 7 && SCENES.find((s) => s.id === 'k660').seconds <= 8);
 });
 
 test('고정 스냅샷: 시연 대본의 수치가 자료와 같다', fixedOnly, () => {

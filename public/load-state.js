@@ -12,8 +12,15 @@ const CORE_ITEMS = ['aula-f87-pro', 'logitech-mk295', 'abko-k660'];
 
 const text = (v) => typeof v === 'string' && v.length > 0;
 const validQuote = (q) => Boolean(q && QUESTIONS.includes(q.q) && text(q.text) && text(q.model) && DATE.test(q.week));
+// 주별로 사무실 질문에 답한(또는 제품을 추천한) AI 목록
+// 주차는 오래된 것부터 겹치지 않게 놓여야 한다.
+const validWeeks = (list) => Array.isArray(list) && list.length > 0 &&
+  list.every((w, i) => w && DATE.test(w.week) && (i === 0 || list[i - 1].week < w.week) && Array.isArray(w.models) && w.models.every((m) => m && text(m.id) && text(m.name)));
+// 전체와 제품별 주차가 같고, 마지막 주가 자료의 측정 주여야 한다.
+const alignedWeeks = (c) => c.officeWeeks.at(-1).week === c.week &&
+  c.items.every((p) => p.weeklyOffice.length === c.officeWeeks.length && p.weeklyOffice.every((w, i) => w.week === c.officeWeeks[i].week));
 const validItem = (p) =>
-  Boolean(p && text(p.id) && text(p.name) && text(p.url) && text(p.genrankUrl) && p.quotes && typeof p.quotes === 'object') &&
+  Boolean(p && validWeeks(p.weeklyOffice)) && Boolean(p && text(p.id) && text(p.name) && text(p.url) && text(p.genrankUrl) && p.quotes && typeof p.quotes === 'object') &&
   Object.values(p.quotes).every(validQuote) && Array.isArray(p.switches) && p.switches.length > 0 &&
   p.switches.every((s) => s && text(s.id) && text(s.name) && STRUCTURES.has(s.structure));
 const validRooms = (rooms) => Array.isArray(rooms) && rooms.length > 0 && rooms.every((r) => r && Number.isFinite(r.db) && text(r.label));
@@ -21,8 +28,8 @@ const validQuestions = (qs) => QUESTIONS.every((k) => text(qs?.[k]?.text) && tex
 
 // 제품이 0개인 자료는 손상이 아니라 '빈 자료'로 따로 다룬다.
 export function validCatalog(c) {
-  return Boolean(c && DATE.test(c.week) && DATE.test(c.nextWeek)) && validQuestions(c.questions) && validRooms(c.rooms) &&
-    Array.isArray(c.items) && c.items.every(validItem) &&
+  return Boolean(c && DATE.test(c.week) && DATE.test(c.nextWeek)) && validQuestions(c.questions) && validRooms(c.rooms) && validWeeks(c.officeWeeks) &&
+    Array.isArray(c.items) && c.items.every(validItem) && alignedWeeks(c) &&
     (c.items.length === 0 || CORE_ITEMS.every((id) => c.items.some((p) => p.id === id)));
 }
 
